@@ -1,0 +1,68 @@
+.section {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 56px 72px;
+  box-sizing: border-box;
+}
+
+.heading {
+  font: 500 clamp(28px, 3.4vw, 36px) var(--font-serif);
+  margin: 0 0 28px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 26px 28px;
+}
+
+.techCard {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 30px 26px;
+}
+
+.label {
+  font: 500 12px var(--font-mono);
+  letter-spacing: 0.1em;
+  color: var(--color-ink-45);
+  margin-bottom: 16px;
+}
+
+.content {
+  font: 400 13.5px/1.9 var(--font-sans);
+  color: var(--color-ink-75);
+}
+
+.techGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.techNote {
+  font: 400 12.5px/1.6 var(--font-sans);
+  color: var(--color-ink-45);
+  margin-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .section {
+    padding: 0 24px 56px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,57 @@
+import styles from "./Experience.module.css";
+import { experience, type DotStyle } from "@/lib/data";
+
+const dotClass: Record<DotStyle, string> = {
+  current: styles.dotCurrent,
+  hollow: styles.dotHollow,
+  maroon: styles.dotMaroon,
+  muted: styles.dotMuted,
+};
+
+export default function Experience() {
+  return (
+    <div id="work" className={styles.section}>
+      <div className={styles.inner}>
+        <div className={styles.header}>
+          <h2 className={`reveal ${styles.heading}`}>Experience</h2>
+          <div className={styles.range}>2020 — present</div>
+        </div>
+        <div className={styles.timeline}>
+          {experience.map((item) => (
+            <div key={`${item.company}-${item.years}`} className={`reveal ${styles.row}`}>
+              <div className={styles.year}>{item.years}</div>
+              <div className={styles.rail}>
+                <div className={item.short ? styles.lineShort : styles.line} />
+                <div className={dotClass[item.dot]} />
+              </div>
+              <div
+                className={`card-lift ${styles.card} ${
+                  item.maroon ? styles.cardMaroon : ""
+                } ${item.short ? "" : styles.cardSpaced}`}
+              >
+                <div className={styles.cardHead}>
+                  <strong className={styles.company}>{item.company}</strong>
+                  <span className={styles.location}>{item.location}</span>
+                </div>
+                <div className={item.roleMaroon ? styles.roleMaroon : styles.role}>
+                  {item.role}
+                </div>
+                <div className={styles.desc}>
+                  {item.desc}
+                  {item.link && (
+                    <>
+                      {" "}
+                      <a href={item.link.href} className={styles.link}>
+                        {item.link.label}
+                      </a>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

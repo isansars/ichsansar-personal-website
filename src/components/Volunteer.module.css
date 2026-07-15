@@ -1,0 +1,96 @@
+.section {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 56px 72px;
+  box-sizing: border-box;
+  scroll-margin-top: 90px;
+}
+
+.heading {
+  font: 500 clamp(28px, 3.6vw, 40px) var(--font-serif);
+  margin: 0 0 28px;
+}
+
+.featuredGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 26px 28px;
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+.name {
+  font: 600 15px var(--font-sans);
+}
+.years {
+  font: 400 12px var(--font-mono);
+  color: var(--color-ink-45);
+}
+
+.role {
+  font: 500 13px var(--font-sans);
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+
+.desc {
+  font: 400 13px/1.6 var(--font-sans);
+  color: var(--color-ink-62);
+}
+
+.link {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.groupsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.groupCard {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px 26px;
+}
+
+.groupLabel {
+  font: 500 12px var(--font-mono);
+  letter-spacing: 0.1em;
+  color: var(--color-ink-45);
+  margin-bottom: 14px;
+}
+
+.groupList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font: 400 13px/1.5 var(--font-sans);
+  color: var(--color-ink-70);
+}
+
+.groupRole {
+  color: var(--color-ink);
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 0 24px 56px;
+  }
+  .featuredGrid,
+  .groupsGrid {
+    grid-template-columns: 1fr;
+  }
+}

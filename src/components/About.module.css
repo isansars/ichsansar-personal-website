@@ -1,0 +1,81 @@
+.section {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 24px 56px 72px;
+  box-sizing: border-box;
+  scroll-margin-top: 90px;
+}
+
+.heading {
+  font: 500 clamp(30px, 4.2vw, 44px) / 1.2 var(--font-serif);
+  margin: 0 0 36px;
+  max-width: 640px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font: 400 15px/1.75 var(--font-sans);
+  color: var(--color-ink-72);
+}
+.copy p {
+  margin: 0;
+}
+.copy strong {
+  color: var(--color-ink);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px 22px;
+}
+
+.icon {
+  font: 500 20px var(--font-serif);
+  color: var(--color-accent);
+}
+.iconMaroon {
+  font: 500 20px var(--font-serif);
+  color: var(--color-maroon);
+}
+
+.cardTitle {
+  font: 600 14px var(--font-sans);
+  margin: 10px 0 6px;
+}
+
+.cardDesc {
+  font: 400 12.5px/1.6 var(--font-sans);
+  color: var(--color-ink-60);
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 16px 24px 56px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

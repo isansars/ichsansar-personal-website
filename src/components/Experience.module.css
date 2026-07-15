@@ -1,0 +1,204 @@
+.section {
+  background: var(--color-work-bg);
+  border-top: 1px solid var(--color-ink-08);
+  border-bottom: 1px solid var(--color-ink-08);
+  scroll-margin-top: 90px;
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 72px 56px;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 32px;
+}
+
+.heading {
+  font: 500 clamp(28px, 3.6vw, 40px) var(--font-serif);
+  margin: 0;
+}
+
+.range {
+  font: 400 12px var(--font-mono);
+  color: var(--color-ink-45);
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 120px 40px 1fr;
+  align-items: stretch;
+}
+
+.year {
+  font: 500 13px var(--font-mono);
+  color: var(--color-accent);
+  padding-top: 28px;
+  text-align: right;
+}
+
+.rail {
+  position: relative;
+}
+.line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-ink-12);
+  transform: translateX(-50%);
+}
+.lineShort {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 44px;
+  width: 2px;
+  background: var(--color-ink-12);
+  transform: translateX(-50%);
+}
+
+:global(body.anim) .row:global(.reveal) .line,
+:global(body.anim) .row:global(.reveal) .lineShort {
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: top;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+:global(body.anim) .row:global(.reveal.in) .line,
+:global(body.anim) .row:global(.reveal.in) .lineShort {
+  transform: translateX(-50%) scaleY(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .lineShort {
+    transform: translateX(-50%) scaleY(1) !important;
+    transition: none !important;
+  }
+}
+
+.dotCurrent,
+.dotHollow,
+.dotMaroon,
+.dotMuted {
+  position: absolute;
+  left: 50%;
+  top: 32px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+:global(body.anim) .row:global(.reveal) .dotCurrent,
+:global(body.anim) .row:global(.reveal) .dotHollow,
+:global(body.anim) .row:global(.reveal) .dotMaroon,
+:global(body.anim) .row:global(.reveal) .dotMuted {
+  transform: translateX(-50%) scale(0);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s;
+}
+:global(body.anim) .row:global(.reveal.in) .dotCurrent,
+:global(body.anim) .row:global(.reveal.in) .dotHollow,
+:global(body.anim) .row:global(.reveal.in) .dotMaroon,
+:global(body.anim) .row:global(.reveal.in) .dotMuted {
+  transform: translateX(-50%) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dotCurrent,
+  .dotHollow,
+  .dotMaroon,
+  .dotMuted {
+    transform: translateX(-50%) scale(1) !important;
+    transition: none !important;
+  }
+}
+.dotCurrent {
+  background: var(--color-accent-strong);
+  border: 3px solid var(--color-work-bg);
+  animation: pulseDot 2.4s infinite;
+}
+.dotHollow {
+  background: #fff;
+  border: 3px solid var(--color-accent-strong);
+}
+.dotMaroon {
+  background: var(--color-maroon);
+  border: 3px solid var(--color-work-bg);
+}
+.dotMuted {
+  background: #fff;
+  border: 3px solid var(--color-ink-30);
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--color-ink-08);
+  border-radius: 16px;
+  padding: 26px 28px;
+}
+.cardSpaced {
+  margin-bottom: 18px;
+}
+.cardMaroon {
+  border: 1px solid var(--color-maroon-border);
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+.company {
+  font: 600 16px var(--font-sans);
+}
+.location {
+  font: 400 12px var(--font-mono);
+  color: var(--color-ink-45);
+}
+
+.role {
+  font: 500 13px var(--font-sans);
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+.roleMaroon {
+  font: 500 13px var(--font-sans);
+  color: var(--color-maroon);
+  margin-bottom: 10px;
+}
+
+.desc {
+  font: 400 13.5px/1.6 var(--font-sans);
+  color: var(--color-ink-65);
+}
+
+.link {
+  color: var(--color-maroon);
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .inner {
+    padding: 48px 24px;
+  }
+  .row {
+    grid-template-columns: 32px 1fr;
+  }
+  .year {
+    display: none;
+  }
+  .cardHead {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

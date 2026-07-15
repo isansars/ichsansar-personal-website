@@ -1,0 +1,87 @@
+.section {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 72px 56px;
+  box-sizing: border-box;
+  scroll-margin-top: 90px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 32px;
+}
+
+.heading {
+  font: 500 clamp(28px, 3.6vw, 40px) var(--font-serif);
+  margin: 0;
+}
+
+.range {
+  font: 400 12px var(--font-mono);
+  color: var(--color-ink-45);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 30px;
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.name {
+  font: 600 16px var(--font-sans);
+}
+.years {
+  font: 400 12px var(--font-mono);
+  color: var(--color-ink-45);
+}
+
+.track {
+  font: 500 13px var(--font-sans);
+  color: var(--color-accent);
+  margin-bottom: 12px;
+}
+.trackLast {
+  font: 500 13px var(--font-sans);
+  color: var(--color-accent);
+}
+
+.desc {
+  font: 400 13.5px/1.65 var(--font-sans);
+  color: var(--color-ink-65);
+  margin-bottom: 16px;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.highSchool {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 30px;
+  margin-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .section {
+    padding: 48px 24px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
