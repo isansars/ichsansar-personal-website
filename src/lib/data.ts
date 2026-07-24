@@ -82,7 +82,15 @@ export const experience: {
   link?: { href: string; label: string };
 }[] = [
   {
-    years: "2026 — now",
+    years: "Jul 2026 — now",
+    dot: "current",
+    company: "Artajasa",
+    location: "Tangerang Selatan",
+    role: "Product Manager — Managed Services",
+    desc: "Leading new managed-service products from concept to launch across Indonesia's electronic payment ecosystem — cross-functional delivery, competitor research and customer-feedback-driven iteration.",
+  },
+  {
+    years: "Feb 2026 — now",
     dot: "current",
     company: "Outlier",
     location: "San Francisco (remote)",

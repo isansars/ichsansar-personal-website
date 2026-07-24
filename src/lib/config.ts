@@ -1,6 +1,6 @@
 // Flip this to false when no longer open to new roles — it hides the
 // "chapter 00 — open to product roles" banner in the hero.
-export const OPEN_TO_WORK = true;
+export const OPEN_TO_WORK = false;
 
 export const SITE = {
   name: "Ichsan Sholeh Abdurrahim",

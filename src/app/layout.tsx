@@ -4,7 +4,6 @@ import "./globals.css";
 import { SITE } from "@/lib/config";
 import ScrollAnimator from "@/components/ScrollAnimator";
 import CustomCursor from "@/components/CustomCursor";
-import { Analytics } from "@vercel/analytics/next";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -57,7 +56,6 @@ export default function RootLayout({
         <CustomCursor />
         <ScrollAnimator />
         {children}
-        <Analytics />
       </body>
     </html>
   );
