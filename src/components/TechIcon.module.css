@@ -13,7 +13,7 @@
 }
 .chip:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(51, 37, 28, 0.1);
+  box-shadow: 0 8px 18px rgba(20, 33, 61, 0.1);
   border-color: var(--tool-color, var(--color-ink-15));
 }
 

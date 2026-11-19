@@ -13,7 +13,8 @@ export default function Contact() {
           Let&apos;s build the next chapter together. <span className={styles.wave}>👋</span>
         </h2>
         <p className={styles.lede}>
-          Open to product roles where technology democratizes opportunity. The fastest way to
+          Always up for a conversation about products where technology democratizes
+          opportunity. The fastest way to
           reach me is email.
         </p>
         <div className={styles.actions}>

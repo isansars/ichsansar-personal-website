@@ -1,9 +1,9 @@
 const COLORS = [
-  "oklch(0.55 0.12 45)",
+  "oklch(0.56 0.16 245)",
   "#6b0000",
-  "#33251c",
+  "#14213d",
   "oklch(0.6 0.16 150)",
-  "#e8b4b4",
+  "oklch(0.82 0.1 225)",
 ];
 
 export function burstConfetti(x: number, y: number) {

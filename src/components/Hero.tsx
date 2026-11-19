@@ -18,10 +18,10 @@ export default function Hero() {
           A story told in <em>products</em>, from Depok to Jakarta.
         </h1>
         <p className={`hero-anim ${styles.lede}`} style={{ animationDelay: ".18s" }}>
-          I&apos;m Ichsan — product manager, founder, lifelong hustler. 3+ years shipping
-          platform, supply and trust &amp; safety products at GoTo, Mekari and Mamikos, plus
-          a fashion brand of my own. I bridge business and technology to build things people
-          actually use.
+          I&apos;m Ichsan — product manager, founder, lifelong hustler. Today I build
+          payment products at Artajasa and run Hey Dango, a product I ship with a team of AI
+          teammates. Before that: GoTo, Mekari and Mamikos, plus a fashion brand of my own. I
+          bridge business and technology to build things people actually use.
         </p>
         <div className={`hero-anim ${styles.meta}`} style={{ animationDelay: ".28s" }}>
           <span>✉ {SITE.email}</span>
@@ -50,7 +50,7 @@ export default function Hero() {
             sizes="(max-width: 860px) 100vw, 380px"
           />
         </PhotoTilt>
-        <div className={styles.caption}>ITB &apos;22 · 3+ yrs in product</div>
+        <div className={styles.caption}>ITB &apos;22 · 4+ yrs in product</div>
       </div>
       <a href="#about" className={styles.scrollCue} aria-label="Scroll to explore">
         <span className={styles.scrollCueDot} />

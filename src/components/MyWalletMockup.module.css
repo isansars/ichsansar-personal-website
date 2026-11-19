@@ -8,7 +8,7 @@
   padding: 4px;
   box-sizing: border-box;
   position: relative;
-  box-shadow: 0 24px 44px rgba(51, 37, 28, 0.2);
+  box-shadow: 0 24px 44px rgba(20, 33, 61, 0.2);
 }
 .phone.compact {
   max-width: 150px;
@@ -42,7 +42,7 @@
 .shotWrap {
   width: 100%;
   max-width: 220px;
-  filter: drop-shadow(0 24px 40px rgba(51, 37, 28, 0.22));
+  filter: drop-shadow(0 24px 40px rgba(20, 33, 61, 0.22));
 }
 .shotWrapCompact {
   max-width: 130px;
@@ -78,7 +78,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  box-shadow: 0 1px 4px rgba(51, 37, 28, 0.1);
+  box-shadow: 0 1px 4px rgba(20, 33, 61, 0.1);
 }
 .balanceLabel {
   font: 500 6px var(--font-sans);
@@ -128,7 +128,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  box-shadow: 0 1px 4px rgba(51, 37, 28, 0.08);
+  box-shadow: 0 1px 4px rgba(20, 33, 61, 0.08);
 }
 .walletHead {
   display: flex;
@@ -239,7 +239,7 @@
   justify-content: center;
   font-size: 12px;
   margin-top: -14px;
-  box-shadow: 0 4px 10px rgba(51, 37, 28, 0.3);
+  box-shadow: 0 4px 10px rgba(20, 33, 61, 0.3);
 }
 .navNotif {
   color: #e6572c;

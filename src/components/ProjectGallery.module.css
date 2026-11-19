@@ -20,13 +20,13 @@
   width: 100%;
   height: auto;
   border-radius: 10px;
-  border: 1px solid rgba(51, 37, 28, 0.1);
+  border: 1px solid rgba(20, 33, 61, 0.1);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
 }
 .thumb:hover img,
 .thumb:focus-visible img {
   transform: translateY(-3px);
-  box-shadow: 0 12px 24px rgba(51, 37, 28, 0.14);
+  box-shadow: 0 12px 24px rgba(20, 33, 61, 0.14);
 }
 .thumb:focus-visible {
   outline: none;
