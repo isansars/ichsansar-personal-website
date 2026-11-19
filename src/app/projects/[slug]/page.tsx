@@ -21,9 +21,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
+  const title = `${project.title} — ${SITE.name}`;
   return {
-    title: `${project.title} — ${SITE.name}`,
+    title,
     description: project.summary,
+    openGraph: { type: "article", title, description: project.summary, url: `/projects/${project.slug}` },
   };
 }
 

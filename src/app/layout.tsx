@@ -4,6 +4,7 @@ import "./globals.css";
 import { SITE } from "@/lib/config";
 import ScrollAnimator from "@/components/ScrollAnimator";
 import CustomCursor from "@/components/CustomCursor";
+import { Analytics } from "@vercel/analytics/next";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -35,10 +36,21 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+const description =
+  "A story told in products, from Depok to Jakarta. Product Manager at Artajasa and founder of Hey Dango, with 4+ years shipping products at GoTo, Mekari and Mamikos, plus a fashion brand of my own.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: `${SITE.name} — Product Manager & Founder`,
-  description:
-    "A story told in products, from Depok to Jakarta. Product manager, founder, lifelong hustler — 3+ years shipping platform, supply and trust & safety products at GoTo, Mekari and Mamikos, plus a fashion brand of my own.",
+  description,
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    title: `${SITE.name} — Product Manager & Founder`,
+    description,
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -56,6 +68,7 @@ export default function RootLayout({
         <CustomCursor />
         <ScrollAnimator />
         {children}
+        <Analytics />
       </body>
     </html>
   );

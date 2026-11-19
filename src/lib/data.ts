@@ -98,6 +98,15 @@ export const experience: {
     desc: "Improving Gen-AI models through high-quality training data — annotating, evaluating and aligning model outputs with user expectations.",
   },
   {
+    years: "2026 — now",
+    dot: "current",
+    company: "Hey Dango",
+    location: "Remote",
+    role: "Founder & Product Lead — Dango Board",
+    desc: "Built Dango Board, a SaaS board where a crew of AI teammates plans, builds and ships with me: 43 sprints to v3.4, with MCP connections to Claude, ChatGPT and Cursor. Live at heydango.com.",
+    link: { href: "/projects/hey-dango", label: "Read the case study →" },
+  },
+  {
     years: "2024 — 25",
     dot: "hollow",
     company: "Mamikos",
