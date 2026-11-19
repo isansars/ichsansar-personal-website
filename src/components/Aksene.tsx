@@ -7,7 +7,7 @@ export default function Aksene() {
   return (
     <div id="aksene" className={styles.section}>
       <div className={styles.inner}>
-        <div className={styles.watermark}>a.</div>
+        <div className={styles.watermark} aria-hidden="true" />
         <div className={styles.eyebrow}>THE JOURNEY OF</div>
         <div className={styles.header}>
           <h2 className={`reveal ${styles.heading}`}>The Aksene Chapter</h2>

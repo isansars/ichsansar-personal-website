@@ -82,7 +82,7 @@
   border-top: 1px solid var(--color-cream-15);
   padding-top: 22px;
   font: 400 11.5px var(--font-mono);
-  color: var(--color-cream-40);
+  color: var(--color-cream-60);
   flex-wrap: wrap;
   gap: 8px;
 }
