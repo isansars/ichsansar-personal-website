@@ -1,6 +1,7 @@
 export type ProjectMetric = { value: string; label: string };
 export type ProjectSection = { heading: string; body: string; list?: string[] };
 export type ProjectLink = { label: string; href: string; download?: string };
+export type ProjectShot = { src: string; caption: string };
 
 export type Project = {
   slug: string;
@@ -9,9 +10,13 @@ export type Project = {
   period: string;
   tags: string[];
   summary: string;
-  coverKind: "mywallet";
-  /** Real product screenshot to display inside the phone frame. Falls back to a CSS-drawn approximation when omitted. */
+  coverKind: "mywallet" | "browser";
+  /** Real product screenshot for the cover. A "mywallet" cover falls back to a CSS-drawn phone when omitted. */
   coverImage?: string;
+  /** Address shown in the browser frame of a "browser" cover. */
+  coverUrl?: string;
+  video?: { src: string; poster: string; caption: string };
+  gallery?: ProjectShot[];
   palette: { primary: string; secondary: string; tertiary: string; quaternary: string };
   metrics: ProjectMetric[];
   sections: ProjectSection[];
@@ -19,6 +24,78 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "hey-dango",
+    title: "Hey Dango — Dango Board",
+    role: "Founder & Product Lead",
+    period: "2026 — now",
+    tags: ["0→1 product", "AI agents", "MCP", "SaaS"],
+    summary:
+      "A cozy Jira + Confluence for AI agent teams: one owner, a few people and a crew of AI teammates plan, write, build and ship in one place, and nothing ships without the owner's go. Live at heydango.com.",
+    coverKind: "browser",
+    coverImage: "/assets/hey-dango/board.jpg",
+    coverUrl: "board.heydango.com",
+    video: {
+      src: "/assets/hey-dango/launch.mp4",
+      poster: "/assets/hey-dango/launch-poster.jpg",
+      caption: "The launch video: plan, build and ship with your AI team.",
+    },
+    gallery: [
+      { src: "/assets/hey-dango/home.jpg", caption: "🏠 Home: what needs you, the sprint and the team today" },
+      { src: "/assets/hey-dango/sprints.jpg", caption: "🏃 Sprints: capacity per teammate, burn-down and velocity" },
+      { src: "/assets/hey-dango/ticket.jpg", caption: "🎫 A ticket: ▶️ Code this ticket, hand it to your AI app, or ask an agent" },
+      { src: "/assets/hey-dango/connect-ai.jpg", caption: "🔌 Connect AI apps: Claude, ChatGPT, Gemini and Cursor over MCP" },
+    ],
+    palette: {
+      primary: "#C2456A",
+      secondary: "#7FA35B",
+      tertiary: "#F6EBD9",
+      quaternary: "#8A4B2A",
+    },
+    metrics: [
+      { value: "43", label: "sprints shipped" },
+      { value: "13", label: "AI teammates on the crew" },
+      { value: "37", label: "MCP tools for AI apps" },
+      { value: "v3.4", label: "live release" },
+    ],
+    sections: [
+      {
+        heading: "The idea",
+        body: "AI tools can now write specs, designs and code, but working with several of them feels like juggling chat tabs: no shared plan, no record of who did what, and no clear moment where a human says yes. Dango Board gives a small team and its AI teammates one board, one wiki and one sprint, where every step is visible and the owner always knows what needs them.",
+      },
+      {
+        heading: "How I run it",
+        body: "I run Hey Dango as its owner and product lead, with a crew of named AI teammates working the same sprint pipeline a product team would: Plan, Build, Ship, Learn. Every ticket carries its own acceptance criteria, design comes before build, QA tests each criterion, and I make every ship call.",
+        list: [
+          "🦁 Leo plans the sprint, 🐰 Poppy owns product, 🐱 Mochi designs",
+          "🐨 Koa leads engineering, 🐧 Bubbles runs QA on every acceptance criterion",
+          "Each sprint leaves a planning doc, design notes, a test plan, release notes and a report",
+          "New teammates join only on the owner's approval",
+        ],
+      },
+      {
+        heading: "What shipped",
+        body: "Across 43 sprints it grew from a kanban board into a full workspace for product builders, now at v3.4.0.",
+        list: [
+          "Epics, stories, sprints with burn-down, a timeline, and boards with your own columns",
+          "🏠 Home and 🔔 Inbox: what needs you, the sprint, and what the team did today",
+          "A docs wiki with history, comments, and private or read-only spaces",
+          "AI teammates on your own Claude, OpenAI or Gemini key, plus Discuss and Dango Chat",
+          "37 MCP tools, so Claude Code, claude.ai, ChatGPT and other AI apps work the board as teammates",
+          "▶️ Code this ticket: a draft change in a sandbox, opened as a pull request only on your click, never merged",
+          "Owner, admin, member and viewer roles; several workspaces per person; export and delete",
+        ],
+      },
+      {
+        heading: "Where it stands",
+        body: "Dango Board is live at board.heydango.com, with a public front door at heydango.com, Google sign-in and real testers signing up. An operator console tracks sign-ups, feedback and usage, and warns before the database plan runs out. Next on the roadmap: the first coding run that goes straight to a pull request.",
+      },
+    ],
+    links: [
+      { label: "Visit heydango.com ↗", href: "https://heydango.com" },
+      { label: "Open Dango Board ↗", href: "https://board.heydango.com" },
+    ],
+  },
   {
     slug: "mywallet",
     title: "MyWallet — Integrated Digital Payment Service",

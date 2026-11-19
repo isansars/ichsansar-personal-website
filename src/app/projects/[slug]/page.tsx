@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Contact from "@/components/Contact";
-import MyWalletMockup from "@/components/MyWalletMockup";
+import ProjectCover from "@/components/ProjectCover";
 import { projects } from "@/lib/projects";
 import { SITE } from "@/lib/config";
 import styles from "./page.module.css";
@@ -45,7 +46,7 @@ export default async function ProjectDetailPage({
 
         <div className={styles.hero} style={{ background: project.palette.primary }}>
           <div className={styles.heroCover}>
-            <MyWalletMockup palette={project.palette} coverImage={project.coverImage} />
+            <ProjectCover project={project} />
           </div>
           <div className={styles.heroText}>
             <div className={styles.tags}>
@@ -80,6 +81,19 @@ export default async function ProjectDetailPage({
             ))}
           </div>
 
+          {project.video && (
+            <figure className={`reveal ${styles.video}`}>
+              <video
+                src={project.video.src}
+                poster={project.video.poster}
+                controls
+                playsInline
+                preload="none"
+              />
+              <figcaption>{project.video.caption}</figcaption>
+            </figure>
+          )}
+
           {project.sections.map((s) => (
             <div key={s.heading} className={`reveal ${styles.caseSection}`}>
               <h2 className={styles.caseHeading}>{s.heading}</h2>
@@ -93,6 +107,20 @@ export default async function ProjectDetailPage({
               )}
             </div>
           ))}
+
+          {project.gallery && (
+            <div className={`reveal ${styles.caseSection}`}>
+              <h2 className={styles.caseHeading}>Inside the product</h2>
+              <div className={styles.gallery}>
+                {project.gallery.map((shot) => (
+                  <a key={shot.src} href={shot.src} target="_blank" rel="noreferrer" className={styles.shot}>
+                    <Image src={shot.src} alt={shot.caption} width={1280} height={800} sizes="(max-width: 720px) 90vw, 360px" />
+                    <span>{shot.caption}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className={styles.links}>
             {project.links.map((link) => (
