@@ -4,8 +4,8 @@ export const highlights = [
     label: "disbursement cost, Mekari partner platform",
   },
   {
-    value: "+15%",
-    label: "owner engagement, Mamikos canvassing",
+    value: "43",
+    label: "sprints shipped with an AI team, Hey Dango",
   },
   {
     value: "3.8Bn",
@@ -51,18 +51,18 @@ export const chapters = [
   {
     num: "03",
     title: "The PM",
-    desc: "Nine product roles since 2020: intern at Agate, tiket.com & Tokopedia; APM at GoTo & Klikoo; PM at Mekari & Mamikos — always bridging business and engineering.",
+    desc: "Ten product roles since 2020: intern at Agate, tiket.com & Tokopedia; APM at GoTo & Klikoo; PM at Mekari, Mamikos and now Artajasa — always bridging business and engineering.",
   },
   {
     num: "04",
     title: "The Founder",
-    desc: "Aksene: a fashion label run with PM discipline — e-commerce channels, vendor partnerships, campaign ops across Meta, Shopee and TikTok.",
+    desc: "Aksene, a fashion label run with PM discipline; now Hey Dango, a SaaS board where a crew of AI teammates plans, builds and ships alongside me.",
   },
   {
     num: "05",
     title: "What's Next",
     dark: true,
-    desc: "Deepening data-driven product craft — and open to roles where technology democratizes opportunity.",
+    desc: "Building payment products at Artajasa and growing Hey Dango — always up for a conversation about technology that democratizes opportunity.",
     link: { href: "#contact", label: "Let's talk." },
   },
 ];

@@ -21,7 +21,24 @@ const links = [
 
 export default function Nav() {
   const [activeHash, setActiveHash] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth > 700) setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     if (pathname !== "/") return;
@@ -75,9 +92,37 @@ export default function Nav() {
           className="btn btn-solid-accent"
           onClick={(e) => burstConfetti(e.clientX, e.clientY)}
         >
-          Download resume
+          <span className={styles.resumeLong}>Download resume</span>
+          <span className={styles.resumeShort}>Resume</span>
         </a>
+        <button
+          type="button"
+          className={`${styles.menuButton} ${menuOpen ? styles.menuButtonOpen : ""}`}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
       </div>
+      {menuOpen && (
+        <div id="mobile-menu" className={styles.mobileMenu}>
+          {links.map((link, i) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`${styles.mobileLink} ${isActive(link.href) ? styles.mobileLinkActive : ""}`}
+              style={{ "--i": i } as React.CSSProperties}
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
