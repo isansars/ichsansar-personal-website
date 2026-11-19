@@ -4,6 +4,7 @@ export const OPEN_TO_WORK = false;
 
 export const SITE = {
   name: "Ichsan Sholeh Abdurrahim",
+  url: "https://ichsansar.vercel.app",
   role: "Product manager, founder, lifelong hustler",
   email: "ichsansar336@gmail.com",
   linkedinHandle: "in/isansars",

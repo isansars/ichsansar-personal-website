@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/lib/projects";
 import styles from "./ProjectsTeaser.module.css";
@@ -19,6 +20,14 @@ export default function ProjectsTeaser() {
             className={`reveal ${styles.row}`}
             style={{ "--stagger-index": i } as React.CSSProperties}
           >
+            {project.coverImage && (
+              <span
+                className={`${styles.thumb} ${project.coverKind === "browser" ? styles.thumbBrowser : ""}`}
+                style={{ background: project.palette.primary }}
+              >
+                <Image src={project.coverImage} alt="" fill sizes="96px" />
+              </span>
+            )}
             <div className={styles.rowMain}>
               <span className={styles.rowTitle}>{project.title}</span>
               <span className={styles.rowContext}>

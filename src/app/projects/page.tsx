@@ -9,6 +9,11 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: `Projects — ${SITE.name}`,
   description: "Selected case studies and past projects by Ichsan Sholeh Abdurrahim.",
+  openGraph: {
+    title: `Projects — ${SITE.name}`,
+    description: "Selected case studies and past projects by Ichsan Sholeh Abdurrahim.",
+    url: "/projects",
+  },
 };
 
 export default function ProjectsPage() {

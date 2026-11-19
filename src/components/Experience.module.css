@@ -182,9 +182,13 @@
   color: var(--color-ink-65);
 }
 
-.link {
-  color: var(--color-maroon);
+.link,
+.linkMaroon {
+  color: var(--color-accent);
   text-decoration: underline;
+}
+.linkMaroon {
+  color: var(--color-maroon);
 }
 
 @media (max-width: 720px) {

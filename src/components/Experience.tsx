@@ -41,7 +41,7 @@ export default function Experience() {
                   {item.link && (
                     <>
                       {" "}
-                      <a href={item.link.href} className={styles.link}>
+                      <a href={item.link.href} className={item.maroon ? styles.linkMaroon : styles.link}>
                         {item.link.label}
                       </a>
                     </>
