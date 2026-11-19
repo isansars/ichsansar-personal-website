@@ -1,6 +1,7 @@
 export type ProjectMetric = { value: string; label: string };
 export type ProjectSection = { heading: string; body: string; list?: string[] };
 export type ProjectLink = { label: string; href: string; download?: string };
+export type ProjectShot = { src: string; caption: string };
 
 export type Project = {
   slug: string;
@@ -9,9 +10,13 @@ export type Project = {
   period: string;
   tags: string[];
   summary: string;
-  coverKind: "mywallet" | "board";
-  /** Real product screenshot to display inside the phone frame. Falls back to a CSS-drawn approximation when omitted. */
+  coverKind: "mywallet" | "browser";
+  /** Real product screenshot for the cover. A "mywallet" cover falls back to a CSS-drawn phone when omitted. */
   coverImage?: string;
+  /** Address shown in the browser frame of a "browser" cover. */
+  coverUrl?: string;
+  video?: { src: string; poster: string; caption: string };
+  gallery?: ProjectShot[];
   palette: { primary: string; secondary: string; tertiary: string; quaternary: string };
   metrics: ProjectMetric[];
   sections: ProjectSection[];
@@ -27,7 +32,20 @@ export const projects: Project[] = [
     tags: ["0→1 product", "AI agents", "MCP", "SaaS"],
     summary:
       "A cozy Jira + Confluence for AI agent teams: one owner, a few people and a crew of AI teammates plan, write, build and ship in one place, and nothing ships without the owner's go. Live at heydango.com.",
-    coverKind: "board",
+    coverKind: "browser",
+    coverImage: "/assets/hey-dango/board.jpg",
+    coverUrl: "board.heydango.com",
+    video: {
+      src: "/assets/hey-dango/launch.mp4",
+      poster: "/assets/hey-dango/launch-poster.jpg",
+      caption: "The launch video: plan, build and ship with your AI team.",
+    },
+    gallery: [
+      { src: "/assets/hey-dango/home.jpg", caption: "🏠 Home: what needs you, the sprint and the team today" },
+      { src: "/assets/hey-dango/sprints.jpg", caption: "🏃 Sprints: capacity per teammate, burn-down and velocity" },
+      { src: "/assets/hey-dango/ticket.jpg", caption: "🎫 A ticket: ▶️ Code this ticket, hand it to your AI app, or ask an agent" },
+      { src: "/assets/hey-dango/connect-ai.jpg", caption: "🔌 Connect AI apps: Claude, ChatGPT, Gemini and Cursor over MCP" },
+    ],
     palette: {
       primary: "#C2456A",
       secondary: "#7FA35B",
