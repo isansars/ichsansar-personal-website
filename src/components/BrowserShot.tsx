@@ -31,7 +31,8 @@ export default function BrowserShot({
         height={800}
         sizes={compact ? "(max-width: 720px) 90vw, 360px" : "(max-width: 720px) 90vw, 560px"}
         className={styles.shot}
-        priority={priority}
+        fetchPriority={priority ? "high" : undefined}
+        loading={priority ? "eager" : undefined}
       />
     </div>
   );

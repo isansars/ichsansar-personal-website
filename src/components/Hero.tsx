@@ -46,7 +46,8 @@ export default function Hero() {
             fill
             className={styles.photo}
             placeholder="blur"
-            priority
+            fetchPriority="high"
+            loading="eager"
             sizes="(max-width: 860px) 100vw, 380px"
           />
         </PhotoTilt>

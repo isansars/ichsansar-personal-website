@@ -125,7 +125,7 @@ export default function ProjectGallery({ shots }: { shots: ProjectShot[] }) {
                 height={800}
                 sizes="(max-width: 1400px) 92vw, 1280px"
                 className={styles.full}
-                priority
+                loading="eager"
               />
               <figcaption>
                 <span>{shot.caption}</span>

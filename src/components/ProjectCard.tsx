@@ -17,7 +17,7 @@ export default function ProjectCard({
       style={index !== undefined ? ({ "--stagger-index": index } as React.CSSProperties) : undefined}
     >
       <div className={styles.cover}>
-        <ProjectCover project={project} compact />
+        <ProjectCover project={project} compact priority={index === 0} />
       </div>
       <div className={styles.body}>
         <div className={styles.tags}>

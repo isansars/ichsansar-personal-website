@@ -7,10 +7,12 @@ export default function MyWalletMockup({
   palette,
   coverImage,
   compact,
+  priority,
 }: {
   palette: Project["palette"];
   coverImage?: string;
   compact?: boolean;
+  priority?: boolean;
 }) {
   if (coverImage) {
     return (
@@ -20,7 +22,8 @@ export default function MyWalletMockup({
           alt="MyWallet app dashboard screenshot"
           className={styles.shotImg}
           sizes="(max-width: 720px) 150px, 260px"
-          priority={!compact}
+          fetchPriority={(priority ?? !compact) ? "high" : undefined}
+          loading={(priority ?? !compact) ? "eager" : undefined}
         />
       </div>
     );
