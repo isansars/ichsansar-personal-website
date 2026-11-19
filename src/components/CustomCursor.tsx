@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 const INTERACTIVE_SELECTOR = 'a, button, .btn, [role="button"], input, textarea, select';
-const DARK_SELECTOR = "#aksene, #contact";
+const DARK_SELECTOR = "#aksene, #contact, [data-cursor-dark]";
 const VIEW_SELECTOR = '[data-cursor="view"]';
 
 export default function CustomCursor() {

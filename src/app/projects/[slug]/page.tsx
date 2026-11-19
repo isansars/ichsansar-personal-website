@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Contact from "@/components/Contact";
 import ProjectCover from "@/components/ProjectCover";
+import ProjectGallery from "@/components/ProjectGallery";
 import { projects } from "@/lib/projects";
 import { SITE } from "@/lib/config";
 import styles from "./page.module.css";
@@ -111,14 +111,7 @@ export default async function ProjectDetailPage({
           {project.gallery && (
             <div className={`reveal ${styles.caseSection}`}>
               <h2 className={styles.caseHeading}>Inside the product</h2>
-              <div className={styles.gallery}>
-                {project.gallery.map((shot) => (
-                  <a key={shot.src} href={shot.src} target="_blank" rel="noreferrer" className={styles.shot}>
-                    <Image src={shot.src} alt={shot.caption} width={1280} height={800} sizes="(max-width: 720px) 90vw, 360px" />
-                    <span>{shot.caption}</span>
-                  </a>
-                ))}
-              </div>
+              <ProjectGallery shots={project.gallery} />
             </div>
           )}
 
