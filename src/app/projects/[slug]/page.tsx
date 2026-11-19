@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Contact from "@/components/Contact";
-import MyWalletMockup from "@/components/MyWalletMockup";
+import ProjectCover from "@/components/ProjectCover";
 import { projects } from "@/lib/projects";
 import { SITE } from "@/lib/config";
 import styles from "./page.module.css";
@@ -45,7 +45,7 @@ export default async function ProjectDetailPage({
 
         <div className={styles.hero} style={{ background: project.palette.primary }}>
           <div className={styles.heroCover}>
-            <MyWalletMockup palette={project.palette} coverImage={project.coverImage} />
+            <ProjectCover project={project} />
           </div>
           <div className={styles.heroText}>
             <div className={styles.tags}>

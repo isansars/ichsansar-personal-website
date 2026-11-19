@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
-import MyWalletMockup from "./MyWalletMockup";
+import ProjectCover from "./ProjectCover";
 import styles from "./ProjectCard.module.css";
 
 export default function ProjectCard({
@@ -17,7 +17,7 @@ export default function ProjectCard({
       style={index !== undefined ? ({ "--stagger-index": index } as React.CSSProperties) : undefined}
     >
       <div className={styles.cover}>
-        <MyWalletMockup palette={project.palette} coverImage={project.coverImage} compact />
+        <ProjectCover project={project} compact />
       </div>
       <div className={styles.body}>
         <div className={styles.tags}>
