@@ -10,7 +10,7 @@ export type Project = {
   period: string;
   tags: string[];
   summary: string;
-  coverKind: "mywallet" | "laptop" | "devices";
+  coverKind: "mywallet" | "imac" | "devices";
   /** Real product screenshot for the cover. A "mywallet" cover falls back to a CSS-drawn phone when omitted. */
   coverImage?: string;
   /** The phone screenshot that overlaps the desktop one in a "devices" cover. */
@@ -34,7 +34,7 @@ export const projects: Project[] = [
     tags: ["0→1 product", "AI agents", "MCP", "SaaS"],
     summary:
       "A cosy Jira + Confluence for AI agent teams: one owner, a few people and a crew of AI teammates plan, write, build and ship in one place, and nothing ships without the owner's go. Hey Dango's first product, live at board.heydango.com.",
-    coverKind: "laptop",
+    coverKind: "imac",
     coverImage: "/assets/dango-board/board.jpg",
     video: {
       src: "/assets/dango-board/launch.mp4",
@@ -106,7 +106,7 @@ export const projects: Project[] = [
     tags: ["0→1 product", "AI agents", "Content ops", "MCP"],
     summary:
       "Your AI content team: campaigns and their pieces (films, posts, ads, articles, emails, landing pages) move from brief to published on one board. AI teammates research and draft, and people approve at the gates. Hey Dango's second product, live at studio.heydango.com.",
-    coverKind: "laptop",
+    coverKind: "imac",
     coverImage: "/assets/dango-studio/front-door.jpg",
     gallery: [
       { src: "/assets/dango-studio/home.jpg", caption: "🏠 Home: this week's publishing, what needs you and every campaign" },

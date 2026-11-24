@@ -1,12 +1,12 @@
 import Image from "next/image";
 import styles from "./DeviceMockup.module.css";
 
-/* Realistic device frames (laptop and phone) drawn in CSS, with a mirror reflection like the MyWallet banner. */
+/* Realistic device frames (iMac and phone) drawn in CSS, turned to face the text diagonally, with a mirror reflection like the MyWallet banner. */
 
-function Laptop({ src, alt, priority, sizes }: { src: string; alt: string; priority?: boolean; sizes: string }) {
+function IMac({ src, alt, priority, sizes }: { src: string; alt: string; priority?: boolean; sizes: string }) {
   return (
-    <div className={styles.laptop}>
-      <div className={styles.lid}>
+    <div className={styles.imac}>
+      <div className={styles.display}>
         <span className={styles.cam} aria-hidden="true" />
         <Image
           src={src}
@@ -14,12 +14,14 @@ function Laptop({ src, alt, priority, sizes }: { src: string; alt: string; prior
           width={1280}
           height={800}
           sizes={sizes}
-          className={styles.laptopScreen}
+          className={styles.imacScreen}
           fetchPriority={priority ? "high" : undefined}
           loading={priority ? "eager" : undefined}
         />
       </div>
-      <div className={styles.base} aria-hidden="true" />
+      <div className={styles.chin} aria-hidden="true" />
+      <div className={styles.neck} aria-hidden="true" />
+      <div className={styles.foot} aria-hidden="true" />
     </div>
   );
 }
@@ -63,17 +65,19 @@ export default function DeviceMockup({
 }) {
   return (
     <div className={`${styles.stage} ${phone ? styles.withPhone : ""} ${compact ? styles.compact : ""}`}>
-      <Laptop
-        src={desktop}
-        alt={phone ? `${alt} on desktop` : `${alt} screenshot`}
-        priority={priority}
-        sizes={compact ? "(max-width: 720px) 80vw, 320px" : "(max-width: 720px) 85vw, 480px"}
-      />
-      {phone && (
-        <div className={styles.phoneSlot}>
-          <Phone src={phone} alt={`${alt} on a phone`} statusBg={phoneStatusBg} sizes={compact ? "80px" : "140px"} />
-        </div>
-      )}
+      <div className={styles.tilt}>
+        <IMac
+          src={desktop}
+          alt={phone ? `${alt} on desktop` : `${alt} screenshot`}
+          priority={priority}
+          sizes={compact ? "(max-width: 720px) 80vw, 320px" : "(max-width: 720px) 85vw, 480px"}
+        />
+        {phone && (
+          <div className={styles.phoneSlot}>
+            <Phone src={phone} alt={`${alt} on a phone`} statusBg={phoneStatusBg} sizes={compact ? "80px" : "140px"} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

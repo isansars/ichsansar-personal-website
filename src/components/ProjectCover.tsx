@@ -11,7 +11,7 @@ export default function ProjectCover({
   compact?: boolean;
   priority?: boolean;
 }) {
-  if ((project.coverKind === "devices" || project.coverKind === "laptop") && project.coverImage) {
+  if ((project.coverKind === "devices" || project.coverKind === "imac") && project.coverImage) {
     return (
       <DeviceMockup
         desktop={project.coverImage}
