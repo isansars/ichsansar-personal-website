@@ -4,8 +4,8 @@ export const highlights = [
     label: "disbursement cost, Mekari partner platform",
   },
   {
-    value: "43",
-    label: "sprints shipped with an AI team, Hey Dango",
+    value: "47",
+    label: "sprints shipped with an AI team, Dango Board",
   },
   {
     value: "3.8Bn",
@@ -56,7 +56,7 @@ export const chapters = [
   {
     num: "04",
     title: "The Founder",
-    desc: "Aksene, a fashion label run with PM discipline; now Hey Dango, a SaaS board where a crew of AI teammates plans, builds and ships alongside me.",
+    desc: "Aksene, a fashion label run with PM discipline; now Hey Dango, where a crew of AI teammates builds Dango Board and Dango Studio alongside me.",
   },
   {
     num: "05",
@@ -102,9 +102,9 @@ export const experience: {
     dot: "current",
     company: "Hey Dango",
     location: "Remote",
-    role: "Founder & Product Lead — Dango Board",
-    desc: "Built Dango Board, a SaaS board where a crew of AI teammates plans, builds and ships with me: 43 sprints to v3.4, with MCP connections to Claude, ChatGPT and Cursor. Live at heydango.com.",
-    link: { href: "/projects/hey-dango", label: "Read the case study →" },
+    role: "Founder & Product Lead — Dango Board, Dango Studio",
+    desc: "Building Hey Dango's products with a crew of AI teammates: Dango Board, a board where AI teammates plan, build and ship (47 sprints, v3.8), and Dango Studio, an AI content team (v0.6). Live at heydango.com.",
+    link: { href: "/projects", label: "See the case studies →" },
   },
   {
     years: "2024 — 25",

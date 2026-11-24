@@ -22,7 +22,7 @@ export default function ProjectsTeaser() {
           >
             {project.coverImage && (
               <span
-                className={`${styles.thumb} ${project.coverKind === "browser" ? styles.thumbBrowser : ""}`}
+                className={`${styles.thumb} ${project.coverKind !== "mywallet" ? styles.thumbBrowser : ""}`}
                 style={{ background: project.palette.primary }}
               >
                 <Image src={project.coverImage} alt="" fill sizes="96px" />

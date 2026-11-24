@@ -5,6 +5,16 @@
   margin-top: 14px;
 }
 
+.galleryPortrait {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 26px;
+}
+.thumbPortrait img {
+  border-radius: 18px;
+}
+
 .thumb {
   display: block;
   padding: 0;
@@ -152,6 +162,9 @@
 @media (max-width: 720px) {
   .gallery {
     grid-template-columns: 1fr;
+  }
+  .galleryPortrait {
+    grid-template-columns: repeat(2, 1fr);
   }
   .overlay {
     padding: 64px 12px 24px;

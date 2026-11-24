@@ -62,28 +62,40 @@ export default function ProjectGallery({ shots }: { shots: ProjectShot[] }) {
 
   return (
     <>
-      <div className={styles.gallery}>
-        {shots.map((s, i) => (
-          <button
-            key={s.src}
-            type="button"
-            ref={(el) => {
-              thumbRefs.current[i] = el;
-            }}
-            className={styles.thumb}
-            onClick={() => {
-              lastOpened.current = i;
-              setOpen(i);
-            }}
-            data-cursor="view"
-            data-cursor-label="Expand"
-            aria-label={`Expand screenshot: ${s.caption}`}
-          >
-            <Image src={s.src} alt="" width={1280} height={800} sizes="(max-width: 720px) 90vw, 360px" />
-            <span>{s.caption}</span>
-          </button>
-        ))}
-      </div>
+      {[false, true].map((portrait) => {
+        const group = shots.map((s, i) => ({ s, i })).filter(({ s }) => Boolean(s.portrait) === portrait);
+        if (!group.length) return null;
+        return (
+          <div key={String(portrait)} className={portrait ? styles.galleryPortrait : styles.gallery}>
+            {group.map(({ s, i }) => (
+              <button
+                key={s.src}
+                type="button"
+                ref={(el) => {
+                  thumbRefs.current[i] = el;
+                }}
+                className={`${styles.thumb} ${portrait ? styles.thumbPortrait : ""}`}
+                onClick={() => {
+                  lastOpened.current = i;
+                  setOpen(i);
+                }}
+                data-cursor="view"
+                data-cursor-label="Expand"
+                aria-label={`Expand screenshot: ${s.caption}`}
+              >
+                <Image
+                  src={s.src}
+                  alt=""
+                  width={portrait ? 390 : 1280}
+                  height={portrait ? 844 : 800}
+                  sizes={portrait ? "(max-width: 720px) 45vw, 170px" : "(max-width: 720px) 90vw, 360px"}
+                />
+                <span>{s.caption}</span>
+              </button>
+            ))}
+          </div>
+        );
+      })}
 
       {shot &&
         createPortal(
@@ -121,9 +133,9 @@ export default function ProjectGallery({ shots }: { shots: ProjectShot[] }) {
               <Image
                 src={shot.src}
                 alt={shot.caption}
-                width={1280}
-                height={800}
-                sizes="(max-width: 1400px) 92vw, 1280px"
+                width={shot.portrait ? 390 : 1280}
+                height={shot.portrait ? 844 : 800}
+                sizes={shot.portrait ? "(max-width: 720px) 80vw, 420px" : "(max-width: 1400px) 92vw, 1280px"}
                 className={styles.full}
                 loading="eager"
               />

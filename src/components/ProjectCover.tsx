@@ -1,5 +1,5 @@
 import type { Project } from "@/lib/projects";
-import BrowserShot from "./BrowserShot";
+import DeviceMockup from "./DeviceMockup";
 import MyWalletMockup from "./MyWalletMockup";
 
 export default function ProjectCover({
@@ -11,12 +11,13 @@ export default function ProjectCover({
   compact?: boolean;
   priority?: boolean;
 }) {
-  if (project.coverKind === "browser" && project.coverImage) {
+  if (project.coverKind === "devices" && project.coverImage) {
     return (
-      <BrowserShot
-        src={project.coverImage}
-        alt={`${project.title} screenshot`}
-        url={project.coverUrl ?? ""}
+      <DeviceMockup
+        desktop={project.coverImage}
+        phone={project.coverPhoneImage}
+        phoneStatusBg={project.coverPhoneStatusBg}
+        alt={project.title}
         compact={compact}
         priority={priority ?? !compact}
       />

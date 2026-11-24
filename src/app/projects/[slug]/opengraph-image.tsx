@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug) ?? projects[0];
-  const isBrowser = project.coverKind === "browser";
+  const isBrowser = project.coverKind !== "mywallet";
   const [fonts, cover] = await Promise.all([
     ogFonts(),
     project.coverImage ? publicImage(project.coverImage.replace(/^\//, "")) : Promise.resolve(null),
