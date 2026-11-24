@@ -11,11 +11,11 @@ export default function ProjectCover({
   compact?: boolean;
   priority?: boolean;
 }) {
-  if ((project.coverKind === "devices" || project.coverKind === "imac") && project.coverImage) {
+  if (project.coverKind === "devices" && project.coverImage) {
     return (
       <DeviceMockup
         desktop={project.coverImage}
-        phone={project.coverKind === "devices" ? project.coverPhoneImage : undefined}
+        phone={project.coverPhoneImage}
         phoneStatusBg={project.coverPhoneStatusBg}
         alt={project.title}
         compact={compact}
