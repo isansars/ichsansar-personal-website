@@ -19,8 +19,8 @@ export default function Hero() {
         </h1>
         <p className={`hero-anim ${styles.lede}`} style={{ animationDelay: ".18s" }}>
           I&apos;m Ichsan — product manager, founder, lifelong hustler. Today I build
-          payment products at Artajasa and run Hey Dango, a product I ship with a team of AI
-          teammates. Before that: GoTo, Mekari and Mamikos, plus a fashion brand of my own. I
+          payment products at Artajasa and run Hey Dango, where I ship products with a team of
+          AI teammates. Before that: GoTo, Mekari and Mamikos, plus a fashion brand of my own. I
           bridge business and technology to build things people actually use.
         </p>
         <div className={`hero-anim ${styles.meta}`} style={{ animationDelay: ".28s" }}>

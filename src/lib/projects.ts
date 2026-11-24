@@ -1,7 +1,7 @@
 export type ProjectMetric = { value: string; label: string };
 export type ProjectSection = { heading: string; body: string; list?: string[] };
 export type ProjectLink = { label: string; href: string; download?: string };
-export type ProjectShot = { src: string; caption: string };
+export type ProjectShot = { src: string; caption: string; portrait?: boolean };
 
 export type Project = {
   slug: string;
@@ -10,11 +10,13 @@ export type Project = {
   period: string;
   tags: string[];
   summary: string;
-  coverKind: "mywallet" | "browser";
+  coverKind: "mywallet" | "laptop" | "devices";
   /** Real product screenshot for the cover. A "mywallet" cover falls back to a CSS-drawn phone when omitted. */
   coverImage?: string;
-  /** Address shown in the browser frame of a "browser" cover. */
-  coverUrl?: string;
+  /** The phone screenshot that overlaps the desktop one in a "devices" cover. */
+  coverPhoneImage?: string;
+  /** Colour behind the phone mockup status bar; match the top of the phone screenshot. */
+  coverPhoneStatusBg?: string;
   video?: { src: string; poster: string; caption: string };
   gallery?: ProjectShot[];
   palette: { primary: string; secondary: string; tertiary: string; quaternary: string };
@@ -25,38 +27,37 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "hey-dango",
-    title: "Hey Dango — Dango Board",
-    role: "Founder & Product Lead",
+    slug: "dango-board",
+    title: "Dango Board",
+    role: "Founder & Product Lead · Hey Dango",
     period: "2026 — now",
     tags: ["0→1 product", "AI agents", "MCP", "SaaS"],
     summary:
-      "A cozy Jira + Confluence for AI agent teams: one owner, a few people and a crew of AI teammates plan, write, build and ship in one place, and nothing ships without the owner's go. Live at heydango.com.",
-    coverKind: "browser",
-    coverImage: "/assets/hey-dango/board.jpg",
-    coverUrl: "board.heydango.com",
+      "A cosy Jira + Confluence for AI agent teams: one owner, a few people and a crew of AI teammates plan, write, build and ship in one place, and nothing ships without the owner's go. Hey Dango's first product, live at board.heydango.com.",
+    coverKind: "laptop",
+    coverImage: "/assets/dango-board/board.jpg",
     video: {
-      src: "/assets/hey-dango/launch.mp4",
-      poster: "/assets/hey-dango/launch-poster.jpg",
-      caption: "The launch video: plan, build and ship with your AI team.",
+      src: "/assets/dango-board/launch.mp4",
+      poster: "/assets/dango-board/launch-poster.jpg",
+      caption: "The launch film: plan, build and ship with your AI team. (It predates the v3.8 purple refresh.)",
     },
     gallery: [
-      { src: "/assets/hey-dango/home.jpg", caption: "🏠 Home: what needs you, the sprint and the team today" },
-      { src: "/assets/hey-dango/sprints.jpg", caption: "🏃 Sprints: capacity per teammate, burn-down and velocity" },
-      { src: "/assets/hey-dango/ticket.jpg", caption: "🎫 A ticket: ▶️ Code this ticket, hand it to your AI app, or ask an agent" },
-      { src: "/assets/hey-dango/connect-ai.jpg", caption: "🔌 Connect AI apps: Claude, ChatGPT, Gemini and Cursor over MCP" },
+      { src: "/assets/dango-board/home.jpg", caption: "🏠 Home: what needs you, the sprint and the team at work" },
+      { src: "/assets/dango-board/sprints.jpg", caption: "🏃 Sprints: capacity per teammate, burn-down and velocity" },
+      { src: "/assets/dango-board/ticket.jpg", caption: "🎫 A ticket: ▶️ Code this ticket, hand it to your AI app, or ask an agent" },
+      { src: "/assets/dango-board/connect-ai.jpg", caption: "🔌 Connect AI apps: Claude, ChatGPT and Gemini over MCP" },
     ],
     palette: {
-      primary: "#C2456A",
-      secondary: "#7FA35B",
-      tertiary: "#F6EBD9",
-      quaternary: "#8A4B2A",
+      primary: "#9333ea",
+      secondary: "#c084fc",
+      tertiary: "#f3e8ff",
+      quaternary: "#7e22ce",
     },
     metrics: [
-      { value: "43", label: "sprints shipped" },
-      { value: "13", label: "AI teammates on the crew" },
+      { value: "47", label: "sprints shipped" },
+      { value: "13", label: "AI teammates, plus on-call specialists" },
       { value: "37", label: "MCP tools for AI apps" },
-      { value: "v3.4", label: "live release" },
+      { value: "v3.8", label: "live release" },
     ],
     sections: [
       {
@@ -69,32 +70,164 @@ export const projects: Project[] = [
         list: [
           "🦁 Leo plans the sprint, 🐰 Poppy owns product, 🐱 Mochi designs",
           "🐨 Koa leads engineering, 🐧 Bubbles runs QA on every acceptance criterion",
-          "Each sprint leaves a planning doc, design notes, a test plan, release notes and a report",
-          "New teammates join only on the owner's approval",
+          "On-call specialists for security, legal, cost and marketing review the work that needs them",
+          "Each sprint leaves a plan, design notes, a test plan, release notes and a report",
         ],
       },
       {
         heading: "What shipped",
-        body: "Across 43 sprints it grew from a kanban board into a full workspace for product builders, now at v3.4.0.",
+        body: "Across 47 sprints it grew from a kanban board into a full workspace for product builders, now at v3.8.",
         list: [
           "Epics, stories, sprints with burn-down, a timeline, and boards with your own columns",
           "🏠 Home and 🔔 Inbox: what needs you, the sprint, and what the team did today",
           "A docs wiki with history, comments, and private or read-only spaces",
           "AI teammates on your own Claude, OpenAI or Gemini key, plus Discuss and Dango Chat",
           "37 MCP tools, so Claude Code, claude.ai, ChatGPT and other AI apps work the board as teammates",
-          "▶️ Code this ticket: a draft change in a sandbox, opened as a pull request only on your click, never merged",
-          "Owner, admin, member and viewer roles; several workspaces per person; export and delete",
+          "▶️ Code this ticket drafts a change in a sandbox; with ⤴️ Straight to a PR, a run whose checks all pass opens its own pull request, never merged",
+          "Owner, admin, member and viewer roles, a fresh sign-in before risky actions, and rate limits",
+          "v3.8: a refresh in the logo's purple, line icons, and a drawn face for every AI teammate",
         ],
       },
       {
         heading: "Where it stands",
-        body: "Dango Board is live at board.heydango.com, with a public front door at heydango.com, Google sign-in and real testers signing up. An operator console tracks sign-ups, feedback and usage, and warns before the database plan runs out. Next on the roadmap: the first coding run that goes straight to a pull request.",
+        body: "Dango Board is live at board.heydango.com, with a public front door at heydango.com that now shows Hey Dango's two products side by side: Dango Board and Dango Studio. Real testers sign up through Google, and an operator console tracks sign-ups, feedback and usage, and warns before the database plan runs out. Next: test plans that record which acceptance criteria they were written against.",
       },
     ],
     links: [
-      { label: "Visit heydango.com ↗", href: "https://heydango.com" },
       { label: "Open Dango Board ↗", href: "https://board.heydango.com" },
+      { label: "Visit heydango.com ↗", href: "https://heydango.com" },
     ],
+  },
+  {
+    slug: "dango-studio",
+    title: "Dango Studio",
+    role: "Founder & Product Lead · Hey Dango",
+    period: "2026 — now",
+    tags: ["0→1 product", "AI agents", "Content ops", "MCP"],
+    summary:
+      "Your AI content team: campaigns and their pieces (films, posts, ads, articles, emails, landing pages) move from brief to published on one board. AI teammates research and draft, and people approve at the gates. Hey Dango's second product, live at studio.heydango.com.",
+    coverKind: "laptop",
+    coverImage: "/assets/dango-studio/front-door.jpg",
+    gallery: [
+      { src: "/assets/dango-studio/home.jpg", caption: "🏠 Home: this week's publishing, what needs you and every campaign" },
+      { src: "/assets/dango-studio/team.jpg", caption: "🦔 The content team: what each AI teammate drafts, and for which stage" },
+      { src: "/assets/dango-studio/piece.jpg", caption: "◆ A piece: the brief gate, its parts, and the next AI step" },
+      { src: "/assets/dango-studio/calendar.jpg", caption: "📅 The calendar: every piece by publish date, with gaps per channel" },
+    ],
+    palette: {
+      primary: "#ec4899",
+      secondary: "#f472b6",
+      tertiary: "#fde7f3",
+      quaternary: "#be185d",
+    },
+    metrics: [
+      { value: "6", label: "sprints shipped, to v0.6" },
+      { value: "6", label: "AI content teammates" },
+      { value: "3", label: "approval gates on every piece" },
+      { value: "14", label: "MCP tools for AI apps" },
+    ],
+    sections: [
+      {
+        heading: "The idea",
+        body: "Content teams juggle briefs, scripts, storyboards and approvals across docs, chats and spreadsheets. AI can draft all of it in minutes, but then nobody can see what was approved, by whom, or whether an asset is licensed. Dango Studio takes what already works in Dango Board, a visible AI team and the habit of never shipping without a person's yes, and points it at campaigns instead of code.",
+      },
+      {
+        heading: "How it works",
+        body: "A campaign has a goal, channels and dates. Each piece has a type, and moves through the stages that type needs: a film goes Brief → Script → Storyboard → Production → Edit → Review → Scheduled → Published. A cast of AI teammates drafts along the way, and three ◆ gates record who approved and when. An AI teammate or app can never pass a gate.",
+        list: [
+          "🦔 Hazel researches, 🐝 Juni plans the brief, 🦜 Quill writes scripts",
+          "🦋 Lumi writes copy, 🦝 Remy draws storyboard frames, 📣 Spark leads the team",
+          "◆ The brief, ◆ the make (script, storyboard or copy) and ◆ the final review",
+        ],
+      },
+      {
+        heading: "What shipped",
+        body: "Six sprints in, built by the same AI build team and process as Dango Board, on its design system.",
+        list: [
+          "Campaigns, a pipeline by type of piece, and a content calendar by month and week that shows gaps per channel",
+          "A piece's parts (brief, script, storyboard, copy) written in place, with the next step and who drafts it",
+          "Rights as part of done: every asset carries a licence and a made-with-AI flag",
+          "Three AI modes: AI apps only (the default), your own Claude key (encrypted), or Hey Dango's Claude with a daily cap",
+          "14 MCP tools over OAuth 2.1, so Claude or ChatGPT can read and draft, but never approve",
+          "An operators' view, rate limits and security headers, matching Dango Board",
+        ],
+      },
+      {
+        heading: "Where it stands",
+        body: "Dango Studio is live at studio.heydango.com at v0.6, with its own board, its own repository and its own pink logo, and it sits next to Dango Board on heydango.com. Next on its roadmap is the last step of the loop: publishing, and a results note per piece that feeds the next brief.",
+      },
+    ],
+    links: [
+      { label: "Open Dango Studio ↗", href: "https://studio.heydango.com" },
+      { label: "Visit heydango.com ↗", href: "https://heydango.com" },
+    ],
+  },
+  {
+    slug: "finny",
+    title: "Finny",
+    role: "Founder & Builder · Personal product",
+    period: "2026 — now",
+    tags: ["Personal finance", "0→1 product", "Offline-first", "Next.js"],
+    summary:
+      "A personal financial record dashboard: add a spend in seconds, read the month's bank e-statement, and see the month at a glance. It replaces the two Excel workbooks I kept my money in, and works on the phone and the desktop, even offline.",
+    coverKind: "devices",
+    coverImage: "/assets/finny/desktop-home.jpg",
+    coverPhoneImage: "/assets/finny/phone-home.jpg",
+    coverPhoneStatusBg: "#fae8f4",
+    gallery: [
+      { src: "/assets/finny/desktop-budget.jpg", caption: "Budget: the month's plan by category, and what's left" },
+      { src: "/assets/finny/desktop-transactions.jpg", caption: "Transactions: every record, where it came from, ready to check" },
+      { src: "/assets/finny/desktop-reports.jpg", caption: "Reports: cashflow over six months, down to each category" },
+      { src: "/assets/finny/desktop-accounts.jpg", caption: "Accounts: banks, e-wallets, cash and credit cards in one place" },
+      { src: "/assets/finny/phone-home.jpg", caption: "Home on a phone: the month, budget warnings and spending", portrait: true },
+      { src: "/assets/finny/phone-budget.jpg", caption: "Budget on a phone", portrait: true },
+      { src: "/assets/finny/phone-transactions.jpg", caption: "Transactions on a phone", portrait: true },
+      { src: "/assets/finny/phone-reports.jpg", caption: "Cashflow on a phone", portrait: true },
+    ],
+    palette: {
+      primary: "#be185d",
+      secondary: "#ec4899",
+      tertiary: "#fde7f3",
+      quaternary: "#a78bfa",
+    },
+    metrics: [
+      { value: "2 → 1", label: "Excel workbooks replaced by one app" },
+      { value: "5", label: "bank e-statement layouts read from PDF" },
+      { value: "Offline", label: "add, fix and delete with no signal" },
+      { value: "v0.22", label: "live release" },
+    ],
+    sections: [
+      {
+        heading: "The idea",
+        body: "For years I kept my money in two Excel workbooks: one for the daily books and one for wealth management. Recording a coffee meant opening a laptop, bank statements were typed in by hand, and seeing where the month went took a pivot table. Finny is the app I wanted instead: quick on a phone, one place for everything, and able to check itself against the bank.",
+      },
+      {
+        heading: "How I build it",
+        body: "Finny is planned and shipped the same way as Dango Board: on its own board in Dango Board, with the same AI team and process. Every ticket has a why and numbered acceptance criteria, design notes come before UI work, a QA suite checks each criterion with screenshots, and release notes follow every release. Twenty-two sprints shipped so far, one at a time.",
+        list: [
+          "Privacy as a rule: my real financial data never goes into code, tests or screenshots (the pictures here use made-up numbers)",
+          "Money is stored as whole sen (rupiah × 100), never as floating-point numbers",
+          "Next.js 16, Drizzle and Postgres (Neon) on Vercel, with Google sign-in for an allow-listed few",
+        ],
+      },
+      {
+        heading: "What it does",
+        body: "Finny covers both workbooks' jobs, the daily record and the bigger picture.",
+        list: [
+          "Add a spend, income or transfer in seconds, with the category suggested from history",
+          "Read a bank's PDF e-statement on the device (BCA, BCA credit card, Mandiri, Krom, BRI credit card) and match it against what's recorded",
+          "Import the old workbooks, and check that Finny says what they say",
+          "Budgets by category, goals, an emergency fund, recurring bills, debts and assets",
+          "Reports (cashflow, balance sheet, spending pace) and a month-end review that closes each month",
+          "Works offline on the phone: changes wait and sync, nothing is overwritten without asking, and a delete can be undone",
+        ],
+      },
+      {
+        heading: "Where it stands",
+        body: "Finny is at v0.22 and in daily use. The test now is a whole month run in Finny alone, without the workbooks, and the next sprint follows from what that month turns up. The code is open on GitHub.",
+      },
+    ],
+    links: [{ label: "View the code on GitHub ↗", href: "https://github.com/isansars/Finny" }],
   },
   {
     slug: "mywallet",
