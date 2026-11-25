@@ -1,9 +1,11 @@
 import Image from "next/image";
 import styles from "./DeviceMockup.module.css";
 
-/* Realistic device frames (iMac and phone) drawn in CSS, turned to face the text diagonally, with a mirror reflection like the MyWallet banner. */
+/* Realistic device frames (iMac and phone) drawn in CSS, turned to face the text diagonally, with a mirror reflection
+   like the MyWallet banner. The site shows a still render of this (scripts/render-mockups.mjs, via /mockup/[slug]):
+   a live 3D-tilted element looks soft on ordinary screens. */
 
-function IMac({ src, alt, priority, sizes }: { src: string; alt: string; priority?: boolean; sizes: string }) {
+function IMac({ src, alt }: { src: string; alt: string }) {
   return (
     <div className={styles.imac}>
       <div className={styles.display}>
@@ -13,10 +15,9 @@ function IMac({ src, alt, priority, sizes }: { src: string; alt: string; priorit
           alt={alt}
           width={1280}
           height={800}
-          sizes={sizes}
+          unoptimized
+          loading="eager"
           className={styles.imacScreen}
-          fetchPriority={priority ? "high" : undefined}
-          loading={priority ? "eager" : undefined}
         />
       </div>
       <div className={styles.chin} aria-hidden="true" />
@@ -26,7 +27,7 @@ function IMac({ src, alt, priority, sizes }: { src: string; alt: string; priorit
   );
 }
 
-function Phone({ src, alt, statusBg, sizes }: { src: string; alt: string; statusBg: string; sizes: string }) {
+function Phone({ src, alt, statusBg }: { src: string; alt: string; statusBg: string }) {
   return (
     <div className={styles.phone}>
       <span className={`${styles.btn} ${styles.btnL1}`} aria-hidden="true" />
@@ -42,7 +43,7 @@ function Phone({ src, alt, statusBg, sizes }: { src: string; alt: string; status
             <i />
           </span>
         </div>
-        <Image src={src} alt={alt} width={390} height={844} sizes={sizes} className={styles.phoneImg} />
+        <Image src={src} alt={alt} width={390} height={844} unoptimized loading="eager" className={styles.phoneImg} />
       </div>
     </div>
   );
@@ -53,28 +54,19 @@ export default function DeviceMockup({
   phone,
   phoneStatusBg = "#fff",
   alt,
-  compact,
-  priority,
 }: {
   desktop: string;
   phone?: string;
   phoneStatusBg?: string;
   alt: string;
-  compact?: boolean;
-  priority?: boolean;
 }) {
   return (
-    <div className={`${styles.stage} ${phone ? styles.withPhone : ""} ${compact ? styles.compact : ""}`}>
+    <div className={`${styles.stage} ${phone ? styles.withPhone : ""}`}>
       <div className={styles.tilt}>
-        <IMac
-          src={desktop}
-          alt={phone ? `${alt} on desktop` : `${alt} screenshot`}
-          priority={priority}
-          sizes={compact ? "(max-width: 720px) 80vw, 320px" : "(max-width: 720px) 85vw, 480px"}
-        />
+        <IMac src={desktop} alt={phone ? `${alt} on desktop` : `${alt} screenshot`} />
         {phone && (
           <div className={styles.phoneSlot}>
-            <Phone src={phone} alt={`${alt} on a phone`} statusBg={phoneStatusBg} sizes={compact ? "80px" : "140px"} />
+            <Phone src={phone} alt={`${alt} on a phone`} statusBg={phoneStatusBg} />
           </div>
         )}
       </div>

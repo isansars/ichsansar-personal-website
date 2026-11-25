@@ -1,6 +1,7 @@
+import Image from "next/image";
 import type { Project } from "@/lib/projects";
-import DeviceMockup from "./DeviceMockup";
 import MyWalletMockup from "./MyWalletMockup";
+import styles from "./ProjectCover.module.css";
 
 export default function ProjectCover({
   project,
@@ -11,15 +12,22 @@ export default function ProjectCover({
   compact?: boolean;
   priority?: boolean;
 }) {
-  if (project.coverKind === "devices" && project.coverImage) {
+  const mockup = project.coverMockup;
+  if (mockup) {
+    // A still render of the device mockup (scripts/render-mockups.mjs), so it stays sharp on every screen.
+    const eager = priority ?? !compact;
     return (
-      <DeviceMockup
-        desktop={project.coverImage}
-        phone={project.coverPhoneImage}
-        phoneStatusBg={project.coverPhoneStatusBg}
-        alt={project.title}
-        compact={compact}
-        priority={priority ?? !compact}
+      <Image
+        src={mockup.src}
+        alt={`${project.title} on desktop and phone`}
+        width={mockup.width}
+        height={mockup.height}
+        quality={90}
+        sizes={compact ? "(max-width: 720px) calc(100vw - 96px), 384px" : "(max-width: 720px) calc(100vw - 96px), 584px"}
+        className={compact ? styles.compact : styles.mockup}
+        style={compact ? undefined : { width: mockup.width }}
+        fetchPriority={eager ? "high" : undefined}
+        loading={eager ? "eager" : undefined}
       />
     );
   }

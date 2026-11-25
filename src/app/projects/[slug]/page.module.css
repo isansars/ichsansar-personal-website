@@ -27,6 +27,7 @@
 
 .heroCover {
   flex: none;
+  max-width: 100%;
 }
 
 .heroText {

@@ -1,0 +1,12 @@
+/* The banner column sizes to its content, so the hero picture has a fixed width (set inline) capped by the column. */
+.mockup {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.compact {
+  display: block;
+  width: 100%;
+  max-width: 384px;
+  height: auto;
+}
