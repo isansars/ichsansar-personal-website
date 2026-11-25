@@ -17,6 +17,8 @@ export type Project = {
   coverPhoneImage?: string;
   /** Colour behind the phone mockup status bar; match the top of the phone screenshot. */
   coverPhoneStatusBg?: string;
+  /** The rendered device mockup the cover shows (scripts/render-mockups.mjs); width and height in CSS pixels. */
+  coverMockup?: { src: string; width: number; height: number };
   video?: { src: string; poster: string; caption: string };
   gallery?: ProjectShot[];
   palette: { primary: string; secondary: string; tertiary: string; quaternary: string };
@@ -38,6 +40,7 @@ export const projects: Project[] = [
     coverImage: "/assets/dango-board/board.jpg",
     coverPhoneImage: "/assets/dango-board/phone-board.jpg",
     coverPhoneStatusBg: "#fbf6fc",
+    coverMockup: { src: "/assets/dango-board/mockup.webp", width: 584, height: 506 },
     video: {
       src: "/assets/dango-board/launch.mp4",
       poster: "/assets/dango-board/launch-poster.jpg",
@@ -112,6 +115,7 @@ export const projects: Project[] = [
     coverImage: "/assets/dango-studio/front-door.jpg",
     coverPhoneImage: "/assets/dango-studio/phone-front-door.jpg",
     coverPhoneStatusBg: "#fce8f2",
+    coverMockup: { src: "/assets/dango-studio/mockup.webp", width: 584, height: 506 },
     gallery: [
       { src: "/assets/dango-studio/home.jpg", caption: "🏠 Home: this week's publishing, what needs you and every campaign" },
       { src: "/assets/dango-studio/team.jpg", caption: "🦔 The content team: what each AI teammate drafts, and for which stage" },
@@ -178,6 +182,7 @@ export const projects: Project[] = [
     coverImage: "/assets/finny/desktop-home.jpg",
     coverPhoneImage: "/assets/finny/phone-home.jpg",
     coverPhoneStatusBg: "#fae8f4",
+    coverMockup: { src: "/assets/finny/mockup.webp", width: 584, height: 506 },
     gallery: [
       { src: "/assets/finny/desktop-budget.jpg", caption: "Budget: the month's plan by category, and what's left" },
       { src: "/assets/finny/desktop-transactions.jpg", caption: "Transactions: every record, where it came from, ready to check" },
