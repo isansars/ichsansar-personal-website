@@ -11,8 +11,9 @@ export default function About() {
           <p>
             I&apos;m a Product Manager with hands-on experience building platforms from
             zero-to-one and scaling them across referral, reseller, and system-integrator
-            ecosystems. My background spans marketplaces, fintech-adjacent leads management,
-            proptech supply operations, and trust &amp; safety.
+            ecosystems. My background spans payments (payment gateway, billing and QRIS
+            products at Artajasa), FMCG channel data, proptech supply operations, partner leads
+            management, and trust &amp; safety.
           </p>
           <p>
             I graduated with a <strong>Bachelor of Science in Information Systems and
