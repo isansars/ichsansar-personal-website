@@ -20,13 +20,23 @@ export default function ProjectsTeaser() {
             className={`reveal ${styles.row}`}
             style={{ "--stagger-index": i } as React.CSSProperties}
           >
-            {project.coverImage && (
+            {project.coverMockup ? (
+              // The same device mockup as the project banner, on the banner's colour.
               <span
-                className={`${styles.thumb} ${project.coverKind !== "mywallet" ? styles.thumbBrowser : ""}`}
-                style={{ background: project.palette.primary }}
+                className={`${styles.thumb} ${styles.thumbMockup}`}
+                style={{ background: `color-mix(in srgb, ${project.palette.primary} 80%, black)` }}
               >
-                <Image src={project.coverImage} alt="" fill sizes="96px" />
+                <Image src={project.coverMockup.src} alt="" fill sizes="96px" quality={90} />
               </span>
+            ) : (
+              project.coverImage && (
+                <span
+                  className={`${styles.thumb} ${project.coverKind !== "mywallet" ? styles.thumbBrowser : ""}`}
+                  style={{ background: project.palette.primary }}
+                >
+                  <Image src={project.coverImage} alt="" fill sizes="96px" />
+                </span>
+              )
             )}
             <div className={styles.rowMain}>
               <span className={styles.rowTitle}>{project.title}</span>
