@@ -51,7 +51,7 @@ export const chapters = [
   {
     num: "03",
     title: "The PM",
-    desc: "Product roles since 2020: intern at Agate, tiket.com & Tokopedia; APM at GoTo & Klikoo; PM at Mekari, Mamikos, Paragon and now Artajasa — always bridging business and engineering.",
+    desc: "Product roles since 2020: intern at Agate, tiket.com & Tokopedia; APM at GoTo; PM at Mekari, Mamikos, Paragon and now Artajasa — always bridging business and engineering.",
   },
   {
     num: "04",
@@ -140,14 +140,6 @@ export const experience: {
     location: "Jakarta",
     role: "Product Manager — Platform (Leads Management)",
     desc: "Built the partner platform from scratch — referral, reseller and system-integrator flows. −78.6% disbursement time, −80% disbursement cost, +25% partner satisfaction.",
-  },
-  {
-    years: "2023",
-    dot: "hollow",
-    company: "Pintar Ventura Group (Klikoo)",
-    location: "Jakarta",
-    role: "Associate Product Manager — Klikoo (B2B)",
-    desc: "Led the roadmap for Klikoo, a B2B bill-payment and digital-goods platform serving thousands of small merchants; ran supplier integrations (PLN vouchers, prepaid/postpaid, mobile top-ups) and cut critical incident resolution time by 30%.",
   },
   {
     years: "2021 — 23",
