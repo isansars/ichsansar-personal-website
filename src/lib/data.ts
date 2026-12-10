@@ -8,8 +8,8 @@ export const highlights = [
     label: "sprints shipped with an AI team, Dango Board",
   },
   {
-    value: "3.8Bn",
-    label: "IDR TPV projection from client onboarding at Tokopedia",
+    value: "800K",
+    label: "approved payment transactions a month, Bersama Pay at Artajasa",
   },
 ];
 
@@ -51,7 +51,7 @@ export const chapters = [
   {
     num: "03",
     title: "The PM",
-    desc: "Ten product roles since 2020: intern at Agate, tiket.com & Tokopedia; APM at GoTo & Klikoo; PM at Mekari, Mamikos and now Artajasa — always bridging business and engineering.",
+    desc: "Product roles since 2020: intern at Agate, tiket.com & Tokopedia; APM at GoTo; PM at Mekari, Mamikos, Paragon and now Artajasa — always bridging business and engineering.",
   },
   {
     num: "04",
@@ -62,7 +62,7 @@ export const chapters = [
     num: "05",
     title: "What's Next",
     dark: true,
-    desc: "Building payment products at Artajasa and growing Hey Dango — always up for a conversation about technology that democratizes opportunity.",
+    desc: "Leading payment products for Nusacita at Artajasa, growing Hey Dango, and heading to graduate study as an LPDP awardee — always up for a conversation about technology that democratizes opportunity.",
     link: { href: "#contact", label: "Let's talk." },
   },
 ];
@@ -82,19 +82,19 @@ export const experience: {
   link?: { href: string; label: string };
 }[] = [
   {
-    years: "Jul 2026 — now",
+    years: "Aug 2026 — now",
     dot: "current",
-    company: "Artajasa",
+    company: "Artajasa · Nusacita",
     location: "Tangerang Selatan",
-    role: "Product Manager — Managed Services",
-    desc: "Leading new managed-service products from concept to launch across Indonesia's electronic payment ecosystem — cross-functional delivery, competitor research and customer-feedback-driven iteration.",
+    role: "Business Owner, seconded to Nusacita as Product Manager · prev. PM, Managed Services",
+    desc: "Made permanent in my fourth month and seconded to Nusacita, Artajasa's subsidiary, to lead its Payment Gateway, Nusabill and QRIS Merchant products: the 2027 roadmap (a master PRD and 7 epic PRDs) and a phased plan to close 10 architecture gaps. Before that I ran Bersama Pay, Artajasa's payment gateway for a Tier-1 telco's digital channels — about 800K approved transactions a month across 15 channels and 7 routing partners.",
   },
   {
     years: "Feb 2026 — now",
     dot: "current",
     company: "Outlier",
     location: "San Francisco (remote)",
-    role: "AI Model Trainer",
+    role: "AI Model Trainer (freelance)",
     desc: "Improving Gen-AI models through high-quality training data — annotating, evaluating and aligning model outputs with user expectations.",
   },
   {
@@ -105,6 +105,14 @@ export const experience: {
     role: "Founder & Product Lead — Dango Board, Dango Studio",
     desc: "Building Hey Dango's products with a crew of AI teammates: Dango Board, a board where AI teammates plan, build and ship (47 sprints, v3.8), and Dango Studio, an AI content team (v0.6). Live at heydango.com.",
     link: { href: "/projects", label: "See the case studies →" },
+  },
+  {
+    years: "2025",
+    dot: "hollow",
+    company: "Paragon Technology and Innovation",
+    location: "Jakarta",
+    role: "Technology Solutions Executive — Area Channel Business Squad",
+    desc: "Owned Sagitarius, Paragon's sell-out data platform covering 200+ outlets, and the roadmap for Paraworkflow, which streamlined store service requests and cut turnaround time; ran Tradee and Paragon FYP from project charter to go-live.",
   },
   {
     years: "2024 — 25",
@@ -122,7 +130,7 @@ export const experience: {
     location: "Bandung",
     role: "Founder — Business, Partnership & Operations",
     roleMaroon: true,
-    desc: "Built and ran a fashion label: e-commerce on Shopee & TikTok Shop, campaign ops on Meta. −64.8% ad cost, +71% revenue.",
+    desc: "Built and ran a clothing brand made by home-based tailors in Bandung: e-commerce on Shopee & TikTok Shop, campaign ops on Meta. −64.8% ad cost, +71% revenue.",
     link: { href: "#aksene", label: "See the Aksene chapter ↓" },
   },
   {
@@ -279,11 +287,11 @@ export const skills: { label: string; content: string; tools?: boolean }[] = [
   {
     label: "Technical",
     tools: true,
-    content: "API management · marketplace ads",
+    content: "API management · marketplace ads · AI-assisted development",
   },
   {
-    label: "Languages & Certs",
+    label: "Languages, Certs & Awards",
     content:
-      "Indonesian (native) · English · Korean & Arabic (elementary) · Product Management First Steps · KET (ESOL)",
+      "Indonesian (native) · English (IELTS Academic 7.0) · Korean & Arabic (elementary) · LPDP Scholarship Awardee 2026 · Product Management First Steps · KET (ESOL)",
   },
 ];

@@ -39,7 +39,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 const description =
-  "A story told in products, from Depok to Jakarta. Product Manager at Artajasa and founder of Hey Dango, with 4+ years shipping products at GoTo, Mekari and Mamikos, plus a fashion brand of my own.";
+  "A story told in products, from Depok to Jakarta. Product Manager for payments at Artajasa and founder of Hey Dango, with 4+ years shipping products at GoTo, Mekari, Mamikos and Paragon, plus a fashion brand of my own.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

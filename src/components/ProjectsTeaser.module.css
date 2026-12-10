@@ -68,6 +68,9 @@
   object-position: left top;
   padding: 0;
 }
+.thumbMockup img {
+  padding: 4px 0 2px;
+}
 .row:hover .thumb {
   transform: scale(1.05);
 }
