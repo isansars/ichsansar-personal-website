@@ -57,7 +57,8 @@ export default function LogoStrip() {
             aria-label={l.name}
             style={
               {
-                "--logo": `url("${asset(l.src)}")`,
+                maskImage: `url("${asset(l.src)}")`,
+                WebkitMaskImage: `url("${asset(l.src)}")`,
                 "--ratio": l.ratio,
                 "--scale": l.scale ?? 1,
               } as React.CSSProperties
