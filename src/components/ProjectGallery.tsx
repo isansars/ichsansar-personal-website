@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/config";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
@@ -84,7 +85,7 @@ export default function ProjectGallery({ shots }: { shots: ProjectShot[] }) {
                 aria-label={`Expand screenshot: ${s.caption}`}
               >
                 <Image
-                  src={s.src}
+                  src={asset(s.src)}
                   alt=""
                   width={portrait ? 390 : 1280}
                   height={portrait ? 844 : 800}
@@ -131,7 +132,7 @@ export default function ProjectGallery({ shots }: { shots: ProjectShot[] }) {
 
             <figure key={shot.src} className={styles.figure}>
               <Image
-                src={shot.src}
+                src={asset(shot.src)}
                 alt={shot.caption}
                 width={shot.portrait ? 390 : 1280}
                 height={shot.portrait ? 844 : 800}

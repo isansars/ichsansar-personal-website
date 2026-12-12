@@ -1,3 +1,4 @@
+import { asset } from "@/lib/config";
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/lib/projects";
@@ -26,7 +27,7 @@ export default function ProjectsTeaser() {
                 className={`${styles.thumb} ${styles.thumbMockup}`}
                 style={{ background: `color-mix(in srgb, ${project.palette.primary} 80%, black)` }}
               >
-                <Image src={project.coverMockup.src} alt="" fill sizes="96px" quality={90} />
+                <Image src={asset(project.coverMockup.src)} alt="" fill sizes="96px" />
               </span>
             ) : (
               project.coverImage && (
@@ -34,7 +35,7 @@ export default function ProjectsTeaser() {
                   className={`${styles.thumb} ${project.coverKind !== "mywallet" ? styles.thumbBrowser : ""}`}
                   style={{ background: project.palette.primary }}
                 >
-                  <Image src={project.coverImage} alt="" fill sizes="96px" />
+                  <Image src={asset(project.coverImage)} alt="" fill sizes="96px" />
                 </span>
               )
             )}

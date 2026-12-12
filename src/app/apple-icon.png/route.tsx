@@ -1,10 +1,10 @@
 import { ImageResponse } from "next/og";
 import { ogFonts } from "@/lib/og";
 
-export const size = { width: 180, height: 180 };
-export const contentType = "image/png";
+export const dynamic = "force-static";
+const SIZE = { width: 180, height: 180 };
 
-export default async function AppleIcon() {
+export async function GET() {
   const fonts = await ogFonts();
   return new ImageResponse(
     (
@@ -25,6 +25,6 @@ export default async function AppleIcon() {
         i<span style={{ color: "#5fb4ec" }}>.</span>
       </div>
     ),
-    { ...size, fonts }
+    { ...SIZE, fonts }
   );
 }

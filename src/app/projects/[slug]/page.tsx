@@ -6,7 +6,7 @@ import Contact from "@/components/Contact";
 import ProjectCover from "@/components/ProjectCover";
 import ProjectGallery from "@/components/ProjectGallery";
 import { projects } from "@/lib/projects";
-import { SITE } from "@/lib/config";
+import { SITE, asset } from "@/lib/config";
 import styles from "./page.module.css";
 
 export function generateStaticParams() {
@@ -29,8 +29,10 @@ export async function generateMetadata({
       type: "article",
       title,
       description: project.summary,
-      url: `/projects/${project.slug}`,
+      url: `${SITE.url}/projects/${project.slug}/`,
+      images: [{ url: `${SITE.url}/projects/${project.slug}/og.png`, width: 1200, height: 630, alt: project.title }],
     },
+    twitter: { card: "summary_large_image", images: [`${SITE.url}/projects/${project.slug}/og.png`] },
   };
 }
 
@@ -100,8 +102,8 @@ export default async function ProjectDetailPage({
             {project.video && (
               <figure className={`reveal ${styles.video}`}>
                 <video
-                  src={project.video.src}
-                  poster={project.video.poster}
+                  src={asset(project.video.src)}
+                  poster={asset(project.video.poster)}
                   controls
                   playsInline
                   preload="none"
@@ -135,7 +137,7 @@ export default async function ProjectDetailPage({
               {project.links.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={asset(link.href)}
                   target={link.download ? undefined : "_blank"}
                   rel={link.download ? undefined : "noreferrer"}
                   download={link.download}
