@@ -1,7 +1,7 @@
 .section {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: var(--section-space) var(--gutter);
+  background: var(--band);
+  color: var(--on-band);
+  padding: var(--section-space) max(var(--gutter), calc((100% - var(--container-max)) / 2));
   box-sizing: border-box;
   scroll-margin-top: 90px;
 }
@@ -37,18 +37,18 @@
   column-gap: clamp(20px, 4vw, 64px);
   row-gap: 10px;
   padding: 28px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
 }
 
 .num {
   grid-area: num;
   font: 400 14px var(--font-mono);
   letter-spacing: 0.08em;
-  color: var(--color-ink);
+  color: var(--on-band);
   font-variant-numeric: tabular-nums;
 }
 .of {
-  color: var(--grey);
+  color: var(--on-band-soft);
 }
 
 .title {
@@ -62,20 +62,20 @@
   max-width: 56ch;
   font: 400 16px/1.65 var(--font-sans);
   margin: 0;
-  color: var(--grey);
+  color: var(--on-band-soft);
 }
 
 .link {
   display: inline-block;
   padding: 2px 0;
-  color: var(--color-accent);
+  color: var(--on-band);
+  font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 /* ---- Pinned: one screen per chapter; the stage sticks and the chapters cross-fade in one spot ---- */
 .pinned {
-  max-width: none;
   padding: 0;
   height: calc(100vh + var(--n) * 70vh);
 }

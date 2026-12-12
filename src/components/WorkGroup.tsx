@@ -7,7 +7,7 @@ import styles from "./WorkGroup.module.css";
 
 /**
  * A group of selected work: each project gets large rounded tiles (its mockup and two screens),
- * grey until hover, with the role and title in large type beside them. Sides alternate.
+ * in the product's own colours, with the role and title in large type beside them. Sides alternate.
  * `start` is the position of the group's first project across the page, so numbering and sides run on.
  */
 export default function WorkGroup({
@@ -49,7 +49,6 @@ export default function WorkGroup({
                   <span className={styles.cover}>
                     <ProjectCover project={project} compact priority={false} />
                   </span>
-                  <span className={styles.veil} />
                 </span>
                 {shots.map((shot) => (
                   <span key={shot.src} className={`${styles.tile} ${styles.shot}`}>
@@ -61,8 +60,7 @@ export default function WorkGroup({
                       sizes="(max-width: 860px) 50vw, 340px"
                       className={styles.shotImg}
                     />
-                    <span className={styles.veil} />
-                  </span>
+                    </span>
                 ))}
               </Link>
 

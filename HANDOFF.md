@@ -43,6 +43,11 @@ opens a full-screen menu; a cursor that grows into a "VIEW" label over work.
   to-do 2. Still to judge with a real mouse: the grey layer (headless Chrome reports no hover).
 - `Chapters` rewritten as the pinned, fade-in-place version (to-do 3). `AboutTrack` is the old sideways track,
   now for `aboutCards`, with a [1/4] counter.
+- Colour: Ichsan found the monochrome unappealing and picked **bold indigo** from three options: ink #14123a
+  on white, accent/band #4433e8, tinted tiles #eeecff; chapters sit on an indigo band (`data-band`), every
+  other "what I bring" card is indigo, and work tiles show in full colour (grey layer removed).
+- Intro footage (to-do 6) is in: 9 s of "Aerial view of Jakarta, 4 July 2024" by Jeromi Mikhael (CC0), 720p
+  source, from 1:40. The MRT clip was portrait only, so it was not used.
 - `LogoStrip` runs company *names*; swapping in logos is still to-do 4.
 
 ## To do

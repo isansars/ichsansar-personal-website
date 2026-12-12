@@ -123,7 +123,7 @@
 .progressBar {
   display: block;
   height: 100%;
-  background: var(--color-ink);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -140,4 +140,16 @@
   .track {
     grid-template-columns: 1fr;
   }
+}
+
+/* Every other card on the indigo band */
+.card:nth-child(odd) {
+  background: var(--band);
+  color: var(--on-band);
+}
+.card:nth-child(odd) .num {
+  color: var(--on-band);
+}
+.card:nth-child(odd) .desc {
+  color: var(--on-band-soft);
 }

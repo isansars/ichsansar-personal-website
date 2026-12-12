@@ -82,32 +82,10 @@
   transition: transform 0.9s var(--ease-out);
 }
 
-/* A grey layer that takes the colour out; it fades on hover (opacity only). */
-.veil {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: #8a8f99;
-  mix-blend-mode: saturation;
-  opacity: 1;
-  pointer-events: none;
-  transition: opacity 0.6s var(--ease-out);
-}
-
-.block:hover .veil,
-.block:focus-within .veil {
-  opacity: 0;
-}
 .block:hover .cover,
 .block:focus-within .cover,
 .block:hover .shotImg {
   transform: scale(1.03);
-}
-
-@media (hover: none) {
-  .veil {
-    opacity: 0;
-  }
 }
 
 /* ---- Text ---- */
@@ -126,7 +104,7 @@
   margin: 0;
 }
 .role {
-  color: var(--color-ink);
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -164,8 +142,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cover,
-  .shotImg,
-  .veil {
+  .shotImg {
     transition: none;
   }
   .block:hover .cover,

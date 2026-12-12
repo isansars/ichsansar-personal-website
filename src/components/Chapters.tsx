@@ -37,6 +37,8 @@ export default function Chapters() {
       className={`${styles.section} ${pinned ? styles.pinned : ""}`}
       style={{ "--n": n } as React.CSSProperties}
       aria-labelledby="chapters-title"
+      data-band=""
+      data-cursor-dark=""
     >
       <div className={styles.stage}>
         <div className={styles.header}>
