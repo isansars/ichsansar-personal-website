@@ -1,8 +1,7 @@
 # Handoff: portfolio redesign (paused 12 Dec 2026)
 
 Branch `claude/charming-feynman-cnc3uy`, draft PR #13. Nothing is merged; the live site (main) is unchanged.
-The branch holds one work-in-progress commit and **may not build yet** (`src/app/page.tsx` still imports
-the old components).
+Since 12 Dec (second session) the branch builds: `page.tsx` uses the new section order (see "Done since").
 
 ## Goal
 
@@ -36,6 +35,15 @@ opens a full-screen menu; a cursor that grows into a "VIEW" label over work.
   their colours follow the new tokens.
 - Leftovers from the first pass, to replace or delete: `CityFilm`, `Chapters` (sideways version),
   `ProjectsTeaser` (staggered tiles), the `ichsan.` wordmark in `Contact`.
+
+## Done since
+
+- `page.tsx` in the new order; Hero, Highlights, CityFilm and ProjectsTeaser deleted. Experience is id `experience`.
+- `WorkGroup` (two groups: Dango Board + Dango Studio as `#projects`, then Finny + MyWallet): first pass of
+  to-do 2. Still to judge with a real mouse: the grey layer (headless Chrome reports no hover).
+- `Chapters` rewritten as the pinned, fade-in-place version (to-do 3). `AboutTrack` is the old sideways track,
+  now for `aboutCards`, with a [1/4] counter.
+- `LogoStrip` runs company *names*; swapping in logos is still to-do 4.
 
 ## To do
 
