@@ -1,10 +1,11 @@
 import { ImageResponse } from "next/og";
 import { ogFonts } from "@/lib/og";
 
-export const size = { width: 64, height: 64 };
-export const contentType = "image/png";
+// Served as /icon.png: a real extension, so static hosts send it as image/png.
+export const dynamic = "force-static";
+const SIZE = { width: 64, height: 64 };
 
-export default async function Icon() {
+export async function GET() {
   const fonts = await ogFonts();
   return new ImageResponse(
     (
@@ -26,6 +27,6 @@ export default async function Icon() {
         i<span style={{ color: "#5fb4ec" }}>.</span>
       </div>
     ),
-    { ...size, fonts }
+    { ...SIZE, fonts }
   );
 }

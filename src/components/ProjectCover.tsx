@@ -1,3 +1,4 @@
+import { asset } from "@/lib/config";
 import Image from "next/image";
 import type { Project } from "@/lib/projects";
 import MyWalletMockup from "./MyWalletMockup";
@@ -18,11 +19,10 @@ export default function ProjectCover({
     const eager = priority ?? !compact;
     return (
       <Image
-        src={mockup.src}
+        src={asset(mockup.src)}
         alt={`${project.title} on desktop and phone`}
         width={mockup.width}
         height={mockup.height}
-        quality={90}
         sizes={compact ? "(max-width: 720px) calc(100vw - 96px), 384px" : "(max-width: 720px) calc(100vw - 96px), 584px"}
         className={compact ? styles.compact : styles.mockup}
         style={compact ? undefined : { width: mockup.width }}

@@ -3,7 +3,7 @@
 // browser with a quick filter and looks soft on ordinary screens, while a still shrunk by the image optimizer
 // stays sharp.
 //
-//   npx next build && MOCKUP_RENDER=1 npx next start -p 3005
+//   MOCKUP_RENDER=1 npx next build && MOCKUP_RENDER=1 npx next start -p 3005
 //   node scripts/render-mockups.mjs            (needs Playwright; CHROMIUM=/path/to/chrome if it has no browser)
 //
 // It writes public/assets/<slug>/mockup.webp at 3× and prints the size to put in coverMockup (src/lib/projects.ts).
