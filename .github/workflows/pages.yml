@@ -1,5 +1,5 @@
 # Builds the site as static files and publishes it to GitHub Pages:
-# https://isansars.github.io/ichsansar-personal-website/
+# https://isansars.github.io/
 name: Deploy to GitHub Pages
 
 on:
