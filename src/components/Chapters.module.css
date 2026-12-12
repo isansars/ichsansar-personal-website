@@ -1,174 +1,138 @@
 .section {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: var(--section-space) 56px;
+  padding: var(--section-space) var(--gutter);
   box-sizing: border-box;
   scroll-margin-top: 90px;
 }
 
 .header {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  margin-bottom: clamp(28px, 4vw, 48px);
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: clamp(32px, 5vw, 64px);
 }
 
 .heading {
   font: var(--section-title);
   margin: 0;
-  max-width: 12ch;
+  max-width: 14ch;
   text-wrap: balance;
 }
 
-.counter {
-  font: 500 14px var(--font-mono);
-  letter-spacing: 0.12em;
-  color: var(--color-ink-60);
-  font-variant-numeric: tabular-nums;
-}
-
-.track {
+.list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 14px;
+  gap: 0;
 }
 
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  background: #fff;
-  border-radius: 18px;
-  padding: 26px 22px;
-}
-.cardDark {
-  background: var(--color-ink);
-  color: var(--color-bg);
+.item {
+  display: grid;
+  grid-template-columns: minmax(80px, 160px) minmax(0, 1fr);
+  grid-template-areas:
+    "num title"
+    "num desc";
+  column-gap: clamp(20px, 4vw, 64px);
+  row-gap: 10px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
 }
 
-.num,
-.numDark {
-  font: 400 clamp(44px, 5vw, 64px) / 1 var(--font-serif);
-  letter-spacing: -0.02em;
-}
 .num {
-  color: var(--color-accent);
+  grid-area: num;
+  font: 400 14px var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
 }
-.numDark {
-  color: var(--color-accent-glow);
+.of {
+  color: var(--grey);
 }
 
 .title {
-  font: 600 15px var(--font-sans);
-  margin: 0 0 8px;
-}
-
-.desc,
-.descDark {
-  font: 400 13px/1.65 var(--font-sans);
+  grid-area: title;
+  font: 300 clamp(28px, 3.4vw, 48px) / 1.05 var(--font-sans);
   margin: 0;
 }
+
 .desc {
-  color: var(--color-ink-65);
-}
-.descDark {
-  color: var(--color-cream-65);
+  grid-area: desc;
+  max-width: 56ch;
+  font: 400 16px/1.65 var(--font-sans);
+  margin: 0;
+  color: var(--grey);
 }
 
 .link {
   display: inline-block;
-  padding: 4px 0;
-  color: var(--color-accent-glow);
+  padding: 2px 0;
+  color: var(--color-accent);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* ---- Pinned: the section is as tall as the sideways travel; the row slides while it sticks ---- */
+/* ---- Pinned: one screen per chapter; the stage sticks and the chapters cross-fade in one spot ---- */
 .pinned {
   max-width: none;
   padding: 0;
+  height: calc(100vh + var(--n) * 70vh);
 }
-.pinned .sticky {
+.pinned .stage {
   position: sticky;
   top: 0;
   height: 100vh;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  padding: 72px 0 40px;
+  padding: 72px var(--gutter) 40px;
+  box-sizing: border-box;
+  text-align: center;
   overflow: hidden;
 }
 .pinned .header {
-  width: 100%;
-  max-width: var(--container-max);
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0 56px;
+  align-items: center;
 }
-.pinned .viewport {
-  width: 100%;
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 0 56px;
+.pinned .header .heading {
+  font-size: clamp(32px, 4.4vw, 64px);
 }
-.pinned .track {
+.pinned .list {
+  width: min(100%, 760px);
+}
+.pinned .item {
+  grid-area: 1 / 1;
   display: flex;
-  width: max-content;
-  gap: 20px;
-  will-change: transform;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-out);
 }
-.pinned .card {
-  width: clamp(320px, 30vw, 400px);
-  min-height: min(52vh, 440px);
-  justify-content: space-between;
-  padding: 32px 30px;
+.pinned .item.on {
+  opacity: 1;
+  pointer-events: auto;
 }
-.pinned .num,
-.pinned .numDark {
-  font-size: clamp(72px, 8vw, 112px);
+.pinned .num {
+  font-size: 13px;
 }
 .pinned .title {
-  font: 500 26px/1.2 var(--font-serif);
+  font-size: clamp(40px, 6vw, 88px);
 }
-.pinned .desc,
-.pinned .descDark {
-  font-size: 14px;
-}
-
-.progress {
-  width: calc(100% - 112px);
-  max-width: calc(var(--container-max) - 112px);
-  height: 2px;
-  margin: 32px auto 0;
-  background: var(--color-ink-12);
-  overflow: hidden;
-}
-.progressBar {
-  display: block;
-  height: 100%;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left;
+.pinned .desc {
+  font-size: clamp(16px, 1.4vw, 19px);
 }
 
-@media (max-width: 1100px) {
-  .track {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-@media (max-width: 860px) {
-  .section {
-    padding: var(--section-space) 24px;
-  }
-  .track {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (max-width: 520px) {
-  .track {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "num"
+      "title"
+      "desc";
   }
 }

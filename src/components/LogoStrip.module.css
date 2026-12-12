@@ -1,0 +1,63 @@
+.strip {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(20px, 3vw, 36px) 0;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+  will-change: transform;
+}
+.strip:hover .track {
+  animation-play-state: paused;
+}
+
+.row {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  font: 300 clamp(24px, 3vw, 44px) / 1 var(--font-sans);
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+.name::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin: 0 clamp(24px, 3vw, 48px);
+  border-radius: 50%;
+  background: var(--grey);
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Still with reduced motion: one row that wraps instead of running */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    width: auto;
+    padding: 0 var(--gutter);
+  }
+  .track > :last-child {
+    display: none;
+  }
+  .row {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    row-gap: 16px;
+  }
+}

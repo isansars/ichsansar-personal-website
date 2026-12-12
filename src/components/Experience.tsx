@@ -11,7 +11,7 @@ const dotClass: Record<DotStyle, string> = {
 
 export default function Experience() {
   return (
-    <div id="work" className={styles.section}>
+    <div id="experience" className={styles.section}>
       <div className={styles.inner}>
         <div className={styles.header}>
           <div>

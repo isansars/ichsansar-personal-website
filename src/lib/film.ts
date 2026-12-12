@@ -1,4 +1,4 @@
-/** The Jakarta clip in the CityFilm band: trimmed and compressed from a Wikimedia Commons file. */
+/** The Jakarta clip behind the intro (IntroFilm): trimmed and compressed from a Wikimedia Commons file. */
 export const CITY_FILM = {
   /** false until the clip is in public/assets/film; the intro then shows a dark backdrop. */
   ready: false,

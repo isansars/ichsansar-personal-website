@@ -203,7 +203,7 @@ export const volunteerFeatured = [
     years: "2020 — 21",
     role: "Director General",
     desc: "Led 25 staff building ITB's centralized student database; partnered with 80+ student units and 45 major associations.",
-    link: { href: "#work", label: "Also on the timeline ↑" },
+    link: { href: "#experience", label: "Also on the timeline ↑" },
   },
   {
     name: "Internnet Indonesia",
