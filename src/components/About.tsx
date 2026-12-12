@@ -42,7 +42,7 @@ export default function About() {
             sizes="(max-width: 860px) 100vw, 440px"
           />
           <span className={styles.veil} aria-hidden="true" />
-          <figcaption className={styles.caption}>ITB &apos;22 · 6+ yrs in product</figcaption>
+          <figcaption className={styles.caption}>ITB &apos;22 · 4+ yrs in product</figcaption>
         </figure>
 
         <div className={styles.body}>

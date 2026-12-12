@@ -25,7 +25,7 @@ const dmMono = DM_Mono({
 const themeScript = `try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
 
 const description =
-  "Product Manager for payments at Artajasa and founder of Hey Dango, with 6+ years in product at GoTo, Mekari, Mamikos and Paragon, plus a fashion brand of my own.";
+  "Product Manager for payments at Artajasa and founder of Hey Dango, with 4+ years in product at GoTo, Mekari, Mamikos and Paragon, plus a fashion brand of my own.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

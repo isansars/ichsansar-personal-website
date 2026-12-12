@@ -1,7 +1,7 @@
 export const highlights = [
   {
-    value: "6+",
-    label: "years in product since my first internship in 2020",
+    value: "4+",
+    label: "years in product, 6+ counting internships since 2020",
   },
   {
     value: "50+",
