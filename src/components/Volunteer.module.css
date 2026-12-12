@@ -1,26 +1,27 @@
 .section {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 56px 72px;
+  padding: var(--section-space) 56px;
   box-sizing: border-box;
   scroll-margin-top: 90px;
 }
 
 .heading {
-  font: 500 clamp(28px, 3.6vw, 40px) var(--font-serif);
-  margin: 0 0 28px;
+  font: var(--section-title);
+  margin: 0 0 clamp(32px, 4vw, 56px);
+  max-width: 14ch;
+  text-wrap: balance;
 }
 
 .featuredGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  column-gap: 32px;
 }
 
 .card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 26px 28px;
+  border-top: 1px solid var(--color-ink-15);
+  padding: 22px 0 28px;
 }
 
 .cardHead {
@@ -30,7 +31,7 @@
   gap: 12px;
 }
 .name {
-  font: 600 15px var(--font-sans);
+  font: 500 21px / 1.2 var(--font-serif);
 }
 .years {
   font: 400 12px var(--font-mono);
@@ -56,14 +57,13 @@
 .groupsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 16px;
+  column-gap: 32px;
+  margin-top: 24px;
 }
 
 .groupCard {
-  background: #fff;
-  border-radius: 16px;
-  padding: 24px 26px;
+  border-top: 1px solid var(--color-ink-15);
+  padding: 22px 0 28px;
 }
 
 .groupLabel {
@@ -87,7 +87,7 @@
 
 @media (max-width: 900px) {
   .section {
-    padding: 0 24px 56px;
+    padding: var(--section-space) 24px;
   }
   .featuredGrid,
   .groupsGrid {

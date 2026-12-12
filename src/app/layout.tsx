@@ -1,42 +1,28 @@
 import type { Metadata } from "next";
-import { Newsreader, Archivo, IBM_Plex_Mono, Cormorant_Garamond } from "next/font/google";
+import { Outfit, DM_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE, asset } from "@/lib/config";
 import ScrollAnimator from "@/components/ScrollAnimator";
 import CustomCursor from "@/components/CustomCursor";
 import { Analytics } from "@vercel/analytics/next";
 
-const newsreader = Newsreader({
+// One geometric sans for everything from 200 to 600, and a mono for the small labels.
+const outfit = Outfit({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  variable: "--font-outfit",
   display: "swap",
 });
 
-const archivo = Archivo({
+const dmMono = DM_Mono({
   subsets: ["latin"],
-  variable: "--font-archivo",
-  display: "swap",
-});
-
-// Mono labels and the Aksene display face are small or below the fold: don't
-// let their files compete with the first screen's images for bandwidth.
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
+  weight: ["300", "400", "500"],
+  variable: "--font-dm-mono",
   display: "swap",
   preload: false,
 });
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-  preload: false,
-});
+// Sets the theme before the first paint, so a dark-mode visitor never sees a white flash.
+const themeScript = `try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
 
 const description =
   "A story told in products, from Depok to Jakarta. Product Manager for payments at Artajasa and founder of Hey Dango, with 4+ years shipping products at GoTo, Mekari, Mamikos and Paragon, plus a fashion brand of my own.";
@@ -67,8 +53,12 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${newsreader.variable} ${archivo.variable} ${plexMono.variable} ${cormorant.variable}`}
+      className={`${outfit.variable} ${dmMono.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <CustomCursor />
         <ScrollAnimator />

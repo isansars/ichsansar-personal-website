@@ -1,12 +1,12 @@
 .section {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 56px 72px;
+  padding: var(--section-space) 56px;
   box-sizing: border-box;
 }
 
 .heading {
-  font: 500 clamp(28px, 3.4vw, 36px) var(--font-serif);
+  font: var(--section-title);
   margin: 0 0 28px;
 }
 
@@ -23,13 +23,13 @@
 }
 
 .card {
-  background: #fff;
+  background: var(--tile);
   border-radius: 16px;
   padding: 26px 28px;
 }
 
 .techCard {
-  background: #fff;
+  background: var(--tile);
   border-radius: 16px;
   padding: 28px 30px 26px;
 }
@@ -60,7 +60,7 @@
 
 @media (max-width: 860px) {
   .section {
-    padding: 0 24px 56px;
+    padding: var(--section-space) 24px;
   }
   .grid {
     grid-template-columns: 1fr;

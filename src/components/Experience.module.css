@@ -8,19 +8,20 @@
 .inner {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 72px 56px;
+  padding: var(--section-space) 56px;
   box-sizing: border-box;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 32px;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: clamp(32px, 4vw, 56px);
 }
 
 .heading {
-  font: 500 clamp(28px, 3.6vw, 40px) var(--font-serif);
+  font: var(--section-title);
   margin: 0;
 }
 
@@ -127,7 +128,7 @@
   animation: pulseDot 2.4s infinite;
 }
 .dotHollow {
-  background: #fff;
+  background: var(--tile);
   border: 3px solid var(--color-accent-strong);
 }
 .dotMaroon {
@@ -135,21 +136,16 @@
   border: 3px solid var(--color-work-bg);
 }
 .dotMuted {
-  background: #fff;
+  background: var(--tile);
   border: 3px solid var(--color-ink-30);
 }
 
 .card {
-  background: #fff;
-  border: 1px solid var(--color-ink-08);
-  border-radius: 16px;
-  padding: 26px 28px;
-}
-.cardSpaced {
-  margin-bottom: 18px;
+  border-top: 1px solid var(--color-ink-15);
+  padding: 24px 0 32px 8px;
 }
 .cardMaroon {
-  border: 1px solid var(--color-maroon-border);
+  border-top-color: var(--color-maroon-border);
 }
 
 .cardHead {
@@ -159,7 +155,7 @@
   gap: 12px;
 }
 .company {
-  font: 600 16px var(--font-sans);
+  font: 500 clamp(20px, 2vw, 24px) / 1.2 var(--font-serif);
 }
 .location {
   font: 400 12px var(--font-mono);
@@ -193,7 +189,7 @@
 
 @media (max-width: 720px) {
   .inner {
-    padding: 48px 24px;
+    padding: var(--section-space) 24px;
   }
   .row {
     grid-template-columns: 32px 1fr;

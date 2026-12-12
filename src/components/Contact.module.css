@@ -2,13 +2,32 @@
   background: var(--color-ink);
   color: var(--color-bg);
   scroll-margin-top: 90px;
+  overflow: hidden;
 }
 
 .inner {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 80px 56px 64px;
+  padding: clamp(72px, 9vw, 120px) 56px 0;
   box-sizing: border-box;
+}
+.inner:last-child {
+  padding-top: 0;
+  padding-bottom: 28px;
+}
+
+.wordmark {
+  display: flex;
+  justify-content: center;
+  margin: clamp(24px, 4vw, 56px) 0 clamp(16px, 2vw, 28px);
+  line-height: 0.8;
+}
+.wordmarkText {
+  display: block;
+  font: 500 clamp(120px, 40vw, 880px) / 0.8 var(--font-serif);
+  letter-spacing: -0.045em;
+  color: var(--color-bg);
+  white-space: nowrap;
 }
 
 .badge {
@@ -73,7 +92,7 @@
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 56px;
+  margin-bottom: 0;
 }
 
 .footer {
@@ -89,7 +108,10 @@
 
 @media (max-width: 720px) {
   .inner {
-    padding: 56px 24px 48px;
+    padding: 64px 24px 0;
+  }
+  .inner:last-child {
+    padding-bottom: 24px;
   }
   .heading {
     font-size: 34px;

@@ -1,7 +1,7 @@
 .section {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 24px 56px 72px;
+  padding: var(--section-space) 56px;
   box-sizing: border-box;
   scroll-margin-top: 90px;
 }
@@ -9,24 +9,40 @@
 .header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 28px;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: clamp(28px, 4vw, 48px);
 }
 
 .heading {
-  font: 500 clamp(28px, 3.6vw, 40px) var(--font-serif);
+  font: var(--section-title);
   margin: 0;
+  max-width: 12ch;
+  text-wrap: balance;
 }
 
-.grid {
+.counter {
+  font: 500 14px var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--color-ink-60);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 14px;
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   background: #fff;
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 26px 22px;
 }
 .cardDark {
@@ -36,9 +52,8 @@
 
 .num,
 .numDark {
-  display: inline-block;
-  font: 600 24px var(--font-serif);
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font: 400 clamp(44px, 5vw, 64px) / 1 var(--font-serif);
+  letter-spacing: -0.02em;
 }
 .num {
   color: var(--color-accent);
@@ -47,53 +62,113 @@
   color: var(--color-accent-glow);
 }
 
-.card:global(.card-lift):hover,
-.cardDark:global(.card-lift):hover {
-  transform: translateY(-8px) scale(1.03) rotate(-1deg);
-  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-  transition-duration: 0.55s;
-}
-.card:global(.card-lift):hover .num,
-.cardDark:global(.card-lift):hover .numDark {
-  transform: scale(1.18) rotate(-8deg);
-}
-
 .title {
-  font: 600 14px var(--font-sans);
-  margin: 12px 0 8px;
+  font: 600 15px var(--font-sans);
+  margin: 0 0 8px;
 }
 
+.desc,
+.descDark {
+  font: 400 13px/1.65 var(--font-sans);
+  margin: 0;
+}
 .desc {
-  font: 400 12.5px/1.6 var(--font-sans);
-  color: var(--color-ink-60);
+  color: var(--color-ink-65);
 }
 .descDark {
-  font: 400 12.5px/1.6 var(--font-sans);
   color: var(--color-cream-65);
 }
 
 .link {
+  display: inline-block;
+  padding: 4px 0;
   color: var(--color-accent-glow);
   text-decoration: underline;
 }
 
+/* ---- Pinned: the section is as tall as the sideways travel; the row slides while it sticks ---- */
+.pinned {
+  max-width: none;
+  padding: 0;
+}
+.pinned .sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 72px 0 40px;
+  overflow: hidden;
+}
+.pinned .header {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 56px;
+}
+.pinned .viewport {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 56px;
+}
+.pinned .track {
+  display: flex;
+  width: max-content;
+  gap: 20px;
+  will-change: transform;
+}
+.pinned .card {
+  width: clamp(320px, 30vw, 400px);
+  min-height: min(52vh, 440px);
+  justify-content: space-between;
+  padding: 32px 30px;
+}
+.pinned .num,
+.pinned .numDark {
+  font-size: clamp(72px, 8vw, 112px);
+}
+.pinned .title {
+  font: 500 26px/1.2 var(--font-serif);
+}
+.pinned .desc,
+.pinned .descDark {
+  font-size: 14px;
+}
+
+.progress {
+  width: calc(100% - 112px);
+  max-width: calc(var(--container-max) - 112px);
+  height: 2px;
+  margin: 32px auto 0;
+  background: var(--color-ink-12);
+  overflow: hidden;
+}
+.progressBar {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
 @media (max-width: 1100px) {
-  .grid {
+  .track {
     grid-template-columns: repeat(3, 1fr);
   }
 }
-
 @media (max-width: 860px) {
   .section {
-    padding: 16px 24px 56px;
+    padding: var(--section-space) 24px;
   }
-  .grid {
+  .track {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-
 @media (max-width: 520px) {
-  .grid {
+  .track {
     grid-template-columns: 1fr;
   }
 }

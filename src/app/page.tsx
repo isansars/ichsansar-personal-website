@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Highlights from "@/components/Highlights";
+import CityFilm from "@/components/CityFilm";
 import About from "@/components/About";
 import Chapters from "@/components/Chapters";
 import Experience from "@/components/Experience";
@@ -45,6 +46,7 @@ export default function Home() {
       <main>
         <Hero />
         <Highlights />
+        <CityFilm />
         <About />
         <Chapters />
         <Experience />

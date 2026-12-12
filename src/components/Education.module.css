@@ -1,7 +1,7 @@
 .section {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 72px 56px;
+  padding: var(--section-space) 56px;
   box-sizing: border-box;
   scroll-margin-top: 90px;
 }
@@ -9,12 +9,13 @@
 .header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: flex-end;
+  gap: 16px;
   margin-bottom: 32px;
 }
 
 .heading {
-  font: 500 clamp(28px, 3.6vw, 40px) var(--font-serif);
+  font: var(--section-title);
   margin: 0;
 }
 
@@ -30,7 +31,7 @@
 }
 
 .card {
-  background: #fff;
+  background: var(--tile);
   border-radius: 16px;
   padding: 28px 30px;
 }
@@ -71,7 +72,7 @@
 }
 
 .highSchool {
-  background: #fff;
+  background: var(--tile);
   border-radius: 16px;
   padding: 28px 30px;
   margin-top: 16px;
@@ -79,7 +80,7 @@
 
 @media (max-width: 860px) {
   .section {
-    padding: 48px 24px;
+    padding: var(--section-space) 24px;
   }
   .grid {
     grid-template-columns: 1fr;
