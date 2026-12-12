@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import { asset } from "@/lib/config";
+import { SITE, asset } from "@/lib/config";
 import { CITY_FILM } from "@/lib/film";
 import { usePinEnabled, usePinProgress } from "@/lib/usePinProgress";
 import styles from "./IntroFilm.module.css";
@@ -70,9 +70,12 @@ export default function IntroFilm() {
         </div>
 
         <div className={styles.copy}>
-          <h1 className={styles.headline}>
-            Product manager building payment and AI <em>products</em> in Jakarta.
-          </h1>
+          <div className={styles.lead}>
+            <p className={styles.fullname}>{SITE.name}</p>
+            <h1 className={styles.headline}>
+              Product manager building payment and AI <em>products</em> in Jakarta.
+            </h1>
+          </div>
         </div>
 
         <div className={styles.foot}>

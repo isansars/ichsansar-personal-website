@@ -68,6 +68,11 @@
   align-items: center;
   padding: 0 var(--gutter);
 }
+.fullname {
+  margin: 0 0 clamp(12px, 1.6vw, 24px);
+  font: 400 clamp(18px, 1.8vw, 26px) / 1.2 var(--font-sans);
+  letter-spacing: 0.01em;
+}
 .headline {
   margin: 0;
   max-width: 13ch;
@@ -78,7 +83,7 @@
   font-style: normal;
   font-weight: 500;
 }
-.pinned .headline {
+.pinned .lead {
   opacity: calc((var(--p) - 0.3) * 2.6);
   transform: translate3d(0, calc((1 - var(--p)) * 60px), 0);
 }
