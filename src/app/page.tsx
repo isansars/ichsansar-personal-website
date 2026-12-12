@@ -1,12 +1,13 @@
 import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import Highlights from "@/components/Highlights";
+import IntroFilm from "@/components/IntroFilm";
 import About from "@/components/About";
+import LogoStrip from "@/components/LogoStrip";
+import WorkGroup from "@/components/WorkGroup";
 import Chapters from "@/components/Chapters";
+import AboutTrack from "@/components/AboutTrack";
 import Experience from "@/components/Experience";
 import Aksene from "@/components/Aksene";
 import Education from "@/components/Education";
-import ProjectsTeaser from "@/components/ProjectsTeaser";
 import Volunteer from "@/components/Volunteer";
 import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
@@ -43,14 +44,16 @@ export default function Home() {
       />
       <Nav />
       <main>
-        <Hero />
-        <Highlights />
+        <IntroFilm />
         <About />
+        <LogoStrip />
+        <WorkGroup id="projects" label="Selected work" slugs={["dango-board", "dango-studio"]} />
         <Chapters />
+        <WorkGroup label="More work" slugs={["finny", "mywallet"]} start={2} />
+        <AboutTrack />
         <Experience />
         <Aksene />
         <Education />
-        <ProjectsTeaser />
         <Volunteer />
         <Skills />
       </main>

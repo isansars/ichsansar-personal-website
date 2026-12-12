@@ -1,15 +1,15 @@
 export const highlights = [
   {
-    value: "−80%",
-    label: "disbursement cost, Mekari partner platform",
+    value: "4+",
+    label: "years in product, 6+ counting internships since 2020",
   },
   {
-    value: "47",
-    label: "sprints shipped with an AI team, Dango Board",
+    value: "50+",
+    label: "products and projects handled, at work and in my own ventures",
   },
   {
-    value: "800K",
-    label: "approved payment transactions a month, Bersama Pay at Artajasa",
+    value: "10",
+    label: "mentees coached in product management at Internnet Indonesia",
   },
 ];
 
@@ -171,6 +171,13 @@ export const experience: {
 export const education = {
   primary: [
     {
+      name: "LPDP Scholarship",
+      years: "2026",
+      track: "Awardee · Indonesia Endowment Fund for Education",
+      desc: "Indonesia's national scholarship for graduate study, awarded in 2026 (Batch 2). Next up: graduate school.",
+      tags: ["LPDP Awardee 2026", "Batch 2"],
+    },
+    {
       name: "Bandung Institute of Technology (ITB)",
       years: "2018 — 22",
       track: "B.Sc. Information System & Technology · GPA 3.34/4.0",
@@ -203,7 +210,7 @@ export const volunteerFeatured = [
     years: "2020 — 21",
     role: "Director General",
     desc: "Led 25 staff building ITB's centralized student database; partnered with 80+ student units and 45 major associations.",
-    link: { href: "#work", label: "Also on the timeline ↑" },
+    link: { href: "#experience", label: "Also on the timeline ↑" },
   },
   {
     name: "Internnet Indonesia",

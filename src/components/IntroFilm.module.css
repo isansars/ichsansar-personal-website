@@ -1,0 +1,130 @@
+/* --p runs 0 → 1 while the pinned intro scrolls; without pinning it stays 1 (headline showing). */
+.intro {
+  --p: 1;
+  position: relative;
+  background: var(--night);
+  color: var(--on-night);
+}
+.pinned {
+  --p: 0;
+  height: 220vh;
+}
+
+.sticky {
+  position: relative;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pinned .sticky {
+  position: sticky;
+  top: 0;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background:
+    radial-gradient(80% 60% at 70% 30%, #2a2a2a 0%, transparent 70%),
+    radial-gradient(60% 50% at 20% 80%, #1f1f1f 0%, transparent 70%), #0d0d0d;
+}
+.pinned .video {
+  transform: scale(calc(1.12 - var(--p) * 0.12));
+}
+
+/* Keeps the light text at AA over any frame */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.25) 40%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+/* The giant name: it sits across the screen, then slides off to the left and fades */
+.wordmark {
+  position: absolute;
+  left: 0;
+  bottom: 6vh;
+  font: 200 clamp(120px, 31vw, 560px) / 0.8 var(--font-sans);
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  padding-left: var(--gutter);
+  opacity: 0;
+}
+.pinned .wordmark {
+  opacity: calc(1 - var(--p) * 2.2);
+  transform: translate3d(calc(var(--p) * -40%), 0, 0);
+}
+
+.copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--gutter);
+}
+.fullname {
+  margin: 0 0 clamp(12px, 1.6vw, 24px);
+  font: 400 clamp(18px, 1.8vw, 26px) / 1.2 var(--font-sans);
+  letter-spacing: 0.01em;
+}
+.headline {
+  margin: 0;
+  max-width: 13ch;
+  font: 200 clamp(44px, 8vw, 132px) / 0.98 var(--font-sans);
+  letter-spacing: -0.02em;
+}
+.headline em {
+  font-style: normal;
+  font-weight: 500;
+}
+.pinned .lead {
+  opacity: calc((var(--p) - 0.3) * 2.6);
+  transform: translate3d(0, calc((1 - var(--p)) * 60px), 0);
+}
+
+.foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 var(--gutter);
+  font: 400 11px var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--color-cream-65);
+}
+.cue::after {
+  content: " ↓";
+}
+.film {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.credit {
+  margin: 0;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+.credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .wordmark {
+    bottom: 22vh;
+  }
+  .credit {
+    max-width: 22ch;
+    text-align: right;
+  }
+}

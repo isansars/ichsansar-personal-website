@@ -9,6 +9,7 @@ export default function Skills() {
 
   return (
     <div className={styles.section}>
+      <div className="label-quote">Skills</div>
       <h2 className={`reveal ${styles.heading}`}>Skills &amp; certifications</h2>
       <div className={styles.stack}>
         {techCard && (

@@ -1,0 +1,155 @@
+.section {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--section-space) 56px;
+  box-sizing: border-box;
+  scroll-margin-top: 90px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.heading {
+  font: var(--section-title);
+  margin: 0;
+  max-width: 12ch;
+  text-wrap: balance;
+}
+
+.counter {
+  font: 500 14px var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--color-ink-60);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--tile);
+  border-radius: var(--radius);
+  padding: 26px 22px;
+}
+.num {
+  font: 200 clamp(44px, 5vw, 64px) / 1 var(--font-sans);
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.title {
+  font: 600 15px var(--font-sans);
+  margin: 0 0 8px;
+}
+
+.desc {
+  font: 400 14px/1.65 var(--font-sans);
+  margin: 0;
+  color: var(--color-ink-65);
+}
+
+/* ---- Pinned: the section is as tall as the sideways travel; the row slides while it sticks ---- */
+.pinned {
+  max-width: none;
+  padding: 0;
+}
+.pinned .sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 72px 0 40px;
+  overflow: hidden;
+}
+.pinned .header {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 56px;
+}
+.pinned .viewport {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 56px;
+}
+.pinned .track {
+  display: flex;
+  width: max-content;
+  gap: 20px;
+  will-change: transform;
+}
+.pinned .card {
+  width: clamp(320px, 30vw, 400px);
+  min-height: min(52vh, 440px);
+  justify-content: space-between;
+  padding: 32px 30px;
+}
+.pinned .num {
+  font-size: clamp(72px, 8vw, 112px);
+}
+.pinned .title {
+  font: 300 clamp(26px, 2.4vw, 34px) / 1.15 var(--font-sans);
+}
+.pinned .desc {
+  font-size: 15px;
+}
+
+.progress {
+  width: calc(100% - 112px);
+  max-width: calc(var(--container-max) - 112px);
+  height: 2px;
+  margin: 32px auto 0;
+  background: var(--color-ink-12);
+  overflow: hidden;
+}
+.progressBar {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (max-width: 860px) {
+  .section {
+    padding: var(--section-space) 24px;
+  }
+  .track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .track {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Every other card on the indigo band */
+.card:nth-child(odd) {
+  background: var(--band);
+  color: var(--on-band);
+}
+.card:nth-child(odd) .num {
+  color: var(--on-band);
+}
+.card:nth-child(odd) .desc {
+  color: var(--on-band-soft);
+}

@@ -11,10 +11,13 @@ const dotClass: Record<DotStyle, string> = {
 
 export default function Experience() {
   return (
-    <div id="work" className={styles.section}>
+    <div id="experience" className={styles.section}>
       <div className={styles.inner}>
         <div className={styles.header}>
-          <h2 className={`reveal ${styles.heading}`}>Experience</h2>
+          <div>
+            <div className="label-quote">Work</div>
+            <h2 className={`reveal ${styles.heading}`}>Experience</h2>
+          </div>
           <div className={styles.range}>2020 — present</div>
         </div>
         <div className={styles.timeline}>
@@ -26,9 +29,7 @@ export default function Experience() {
                 <div className={dotClass[item.dot]} />
               </div>
               <div
-                className={`card-lift ${styles.card} ${
-                  item.maroon ? styles.cardMaroon : ""
-                } ${item.short ? "" : styles.cardSpaced}`}
+                className={`${styles.card} ${item.maroon ? styles.cardMaroon : ""}`}
               >
                 <div className={styles.cardHead}>
                   <strong className={styles.company}>{item.company}</strong>

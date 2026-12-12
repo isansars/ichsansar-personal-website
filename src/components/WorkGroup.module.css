@@ -1,0 +1,160 @@
+.section {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--section-space) var(--gutter);
+  box-sizing: border-box;
+  scroll-margin-top: 90px;
+}
+
+.blocks {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(72px, 10vw, 160px);
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+.flip .tiles {
+  order: 2;
+}
+
+/* ---- Tiles ---- */
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px, 1.2vw, 16px);
+  color: inherit;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  border-radius: clamp(16px, 2vw, 28px);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--tile);
+}
+
+.main {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 11;
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--tile-tint) 55%, white) 0%, transparent 60%),
+    color-mix(in srgb, var(--tile-tint) 78%, black);
+}
+.tiles:only-child .main,
+.tiles > .main:last-child {
+  aspect-ratio: 5 / 4;
+}
+
+.cover {
+  display: flex;
+  justify-content: center;
+  width: 70%;
+  transition: transform 0.9s var(--ease-out);
+}
+.cover > img {
+  width: 100%;
+  height: auto;
+}
+/* The CSS-drawn MyWallet phone keeps its own size */
+.cover > :not(img) {
+  width: 200px;
+  max-width: 46%;
+}
+
+.shot {
+  aspect-ratio: 8 / 5;
+}
+.shotImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.block:hover .cover,
+.block:focus-within .cover,
+.block:hover .shotImg {
+  transform: scale(1.03);
+}
+
+/* ---- Text ---- */
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.index,
+.role,
+.period {
+  font: 400 13px/1.5 var(--font-mono);
+  color: var(--grey);
+  margin: 0;
+}
+.role {
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.title {
+  margin: 0;
+  font: 200 clamp(36px, 4.6vw, 72px) / 1 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+}
+.titleLink:hover {
+  color: var(--color-accent);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  font: 400 12px var(--font-mono);
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover,
+  .shotImg {
+    transition: none;
+  }
+  .block:hover .cover,
+  .block:focus-within .cover,
+  .block:hover .shotImg {
+    transform: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .block {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flip .tiles {
+    order: 0;
+  }
+}

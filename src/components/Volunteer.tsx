@@ -4,12 +4,13 @@ import { volunteerFeatured, volunteerGroups } from "@/lib/data";
 export default function Volunteer() {
   return (
     <div id="volunteer" className={styles.section}>
+      <div className="label-quote">Volunteer</div>
       <h2 className={`reveal ${styles.heading}`}>Volunteer &amp; organizations</h2>
       <div className={`stagger ${styles.featuredGrid}`}>
         {volunteerFeatured.map((v, i) => (
           <div
             key={v.name}
-            className={`card-lift reveal ${styles.card}`}
+            className={`reveal ${styles.card}`}
             style={{ "--stagger-index": i } as React.CSSProperties}
           >
             <div className={styles.cardHead}>
@@ -36,7 +37,7 @@ export default function Volunteer() {
         {volunteerGroups.map((group, i) => (
           <div
             key={group.label}
-            className={`card-lift reveal ${styles.groupCard}`}
+            className={`reveal ${styles.groupCard}`}
             style={{ "--stagger-index": i } as React.CSSProperties}
           >
             <div className={styles.groupLabel}>{group.label}</div>

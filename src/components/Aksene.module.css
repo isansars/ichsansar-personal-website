@@ -1,6 +1,6 @@
 .section {
-  background: var(--color-maroon);
-  color: #fffef6;
+  background: var(--night);
+  color: var(--on-night);
   scroll-margin-top: 90px;
 }
 
@@ -29,7 +29,7 @@
 }
 .inner:hover .watermark {
   animation-duration: 2.4s;
-  color: rgba(255, 254, 246, 0.1);
+  color: rgba(244, 244, 244, 0.1);
 }
 @media (prefers-reduced-motion: reduce) {
   .watermark {

@@ -38,6 +38,12 @@ export default function Contact() {
             Download resume ↓
           </a>
         </div>
+      </div>
+      {/* The name, edge to edge: decoration only, the heading above carries the message. */}
+      <div className={styles.wordmark} aria-hidden="true">
+        <span className={`reveal ${styles.wordmarkText}`}>ichsan.</span>
+      </div>
+      <div className={styles.inner}>
         <div className={styles.footer}>
           <span>© 2026 {SITE.name}</span>
           <span>Depok → Bandung → Gwangju → Jakarta</span>

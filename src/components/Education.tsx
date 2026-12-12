@@ -5,8 +5,11 @@ export default function Education() {
   return (
     <div id="education" className={styles.section}>
       <div className={styles.header}>
-        <h2 className={`reveal ${styles.heading}`}>Education &amp; scholarships</h2>
-        <div className={styles.range}>2018 — 2022</div>
+        <div>
+          <div className="label-quote">Education</div>
+          <h2 className={`reveal ${styles.heading}`}>Education &amp; scholarships</h2>
+        </div>
+        <div className={styles.range}>2018 — 2026</div>
       </div>
       <div className={`stagger ${styles.grid}`}>
         {education.primary.map((school, i) => (

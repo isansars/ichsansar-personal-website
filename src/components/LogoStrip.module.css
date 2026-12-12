@@ -1,0 +1,88 @@
+.strip {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(20px, 3vw, 36px) 0;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+  will-change: transform;
+}
+.strip:hover .track {
+  animation-play-state: paused;
+}
+
+.row {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  height: clamp(28px, 3.4vw, 44px);
+}
+.item::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 clamp(28px, 3.6vw, 56px);
+  border-radius: 50%;
+  background: var(--grey);
+}
+
+.logo {
+  display: block;
+  height: calc(clamp(22px, 2.4vw, 32px) * var(--scale, 1));
+  aspect-ratio: var(--ratio);
+  /* Both images are set inline, so their addresses resolve against the page */
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+/* Light mode: the logo in its own colours */
+:global(:root:not([data-theme="dark"])) .logo {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+/* Dark mode: the shape in the ink colour */
+:global(:root[data-theme="dark"]) .logo {
+  background-image: none !important;
+  background-color: var(--color-ink);
+}
+
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Still with reduced motion: one row that wraps instead of running */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    width: auto;
+    padding: 0 var(--gutter);
+  }
+  .track > :last-child {
+    display: none;
+  }
+  .row {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    row-gap: 16px;
+  }
+}
