@@ -21,7 +21,6 @@
   margin: 0;
   font: 300 clamp(28px, 3.9vw, 60px) / 1.12 var(--font-sans);
   letter-spacing: -0.015em;
-  text-transform: uppercase;
 }
 
 .meta {
@@ -97,7 +96,6 @@
 .heading {
   margin: 0 0 32px;
   font: 300 clamp(30px, 3.4vw, 52px) / 1.05 var(--font-sans);
-  text-transform: uppercase;
   letter-spacing: -0.01em;
   max-width: 16ch;
 }

@@ -105,14 +105,12 @@
 }
 .role {
   color: var(--accent);
-  text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
 .title {
   margin: 0;
   font: 200 clamp(36px, 4.6vw, 72px) / 1 var(--font-sans);
-  text-transform: uppercase;
   letter-spacing: -0.01em;
   text-wrap: balance;
   overflow-wrap: anywhere;

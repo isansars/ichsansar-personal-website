@@ -1,15 +1,15 @@
 export const highlights = [
   {
-    value: "−80%",
-    label: "disbursement cost, Mekari partner platform",
+    value: "4+",
+    label: "years in product, from intern to product manager",
   },
   {
-    value: "47",
-    label: "sprints shipped with an AI team, Dango Board",
+    value: "25+",
+    label: "products and projects handled across 7 companies",
   },
   {
-    value: "800K",
-    label: "approved payment transactions a month, Bersama Pay at Artajasa",
+    value: "10",
+    label: "mentees coached in product management at Internnet Indonesia",
   },
 ];
 
@@ -170,6 +170,13 @@ export const experience: {
 
 export const education = {
   primary: [
+    {
+      name: "LPDP Scholarship",
+      years: "2026",
+      track: "Awardee · Indonesia Endowment Fund for Education",
+      desc: "Indonesia's national scholarship for graduate study, awarded in 2026 (Batch 2). Next up: graduate school.",
+      tags: ["LPDP Awardee 2026", "Batch 2"],
+    },
     {
       name: "Bandung Institute of Technology (ITB)",
       years: "2018 — 22",
