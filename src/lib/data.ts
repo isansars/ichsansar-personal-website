@@ -4,8 +4,8 @@ export const highlights = [
     label: "years in product, from intern to product manager",
   },
   {
-    value: "45+",
-    label: "products and projects handled across 14 organisations",
+    value: "50+",
+    label: "products and projects across 14 organisations and 2 ventures of my own",
   },
   {
     value: "10",
