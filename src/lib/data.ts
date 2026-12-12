@@ -5,7 +5,7 @@ export const highlights = [
   },
   {
     value: "45+",
-    label: "products and projects handled across 13 organisations",
+    label: "products and projects handled across 14 organisations",
   },
   {
     value: "10",
