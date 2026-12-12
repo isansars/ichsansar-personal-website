@@ -49,6 +49,9 @@
 }
 
 .link {
+  display: inline-block;
+  padding-block: 5px;
+  margin-block: -5px;
   color: var(--color-accent);
   text-decoration: underline;
 }
