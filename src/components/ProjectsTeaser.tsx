@@ -1,4 +1,4 @@
-import { asset } from "@/lib/config";
+import { asset, mockupAt } from "@/lib/config";
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/lib/projects";
@@ -27,7 +27,7 @@ export default function ProjectsTeaser() {
                 className={`${styles.thumb} ${styles.thumbMockup}`}
                 style={{ background: `color-mix(in srgb, ${project.palette.primary} 80%, black)` }}
               >
-                <Image src={asset(project.coverMockup.src)} alt="" fill sizes="96px" />
+                <Image src={asset(mockupAt(project.coverMockup.src, 288))} alt="" fill sizes="96px" />
               </span>
             ) : (
               project.coverImage && (

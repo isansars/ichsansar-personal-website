@@ -274,16 +274,17 @@ a:hover {
   content: "";
   position: absolute;
   top: 0;
-  left: -60%;
+  left: 0;
   width: 40%;
   height: 100%;
   background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Moved by transform, not left: the same sweep (-60% to 130% of the button) without re-laying out. */
+  transform: translateX(-150%) skewX(-20deg);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }
 .btn:hover::before {
-  left: 130%;
+  transform: translateX(325%) skewX(-20deg);
 }
 .btn:hover {
   transform: translateY(-2px);

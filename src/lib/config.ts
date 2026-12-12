@@ -10,6 +10,11 @@ export function asset(path: string) {
   return path.startsWith("/") ? `${BASE_PATH}${path}` : path;
 }
 
+/** A smaller copy of a rendered mockup (scripts/render-mockups.mjs writes mockup-288.webp and mockup-768.webp). */
+export function mockupAt(src: string, width: 288 | 768) {
+  return src.replace(/\.webp$/, `-${width}.webp`);
+}
+
 export const SITE = {
   name: "Ichsan Sholeh Abdurrahim",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ichsansar.vercel.app",

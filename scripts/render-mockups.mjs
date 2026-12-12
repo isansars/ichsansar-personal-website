@@ -42,6 +42,10 @@ try {
       .extract({ left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 })
       .webp({ quality: 90, alphaQuality: 90, effort: 6 })
       .toFile(file);
+    // Smaller copies for the places that show it small: the homepage list (96px) and the project cards (384px).
+    for (const w of [288, 768]) {
+      await sharp(file).resize({ width: w }).webp({ quality: 88, alphaQuality: 90, effort: 6 }).toFile(file.replace(/\.webp$/, `-${w}.webp`));
+    }
     console.log(`${file}  ${Math.round(info.size / 1024)} KB  coverMockup: { src: "/assets/${slug}/mockup.webp", width: ${Math.round(info.width / SCALE)}, height: ${Math.round(info.height / SCALE)} }`);
   }
 } finally {
