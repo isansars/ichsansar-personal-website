@@ -1,4 +1,5 @@
 .section {
+  --color-focus: var(--color-bg);
   background: var(--color-maroon);
   color: #fffef6;
   scroll-margin-top: 90px;

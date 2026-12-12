@@ -17,6 +17,7 @@
 }
 
 .hero {
+  --color-focus: #fff;
   display: flex;
   align-items: center;
   gap: 40px;
@@ -66,6 +67,7 @@
 }
 
 .summary {
+  max-width: 62ch;
   font: 400 17px/1.75 var(--font-sans);
   color: var(--color-ink-72);
   margin: 0 0 32px;
@@ -120,6 +122,7 @@
   color: var(--color-ink);
 }
 .caseBody {
+  max-width: 66ch;
   font: 400 15px/1.75 var(--font-sans);
   color: var(--color-ink-65);
   margin: 0;

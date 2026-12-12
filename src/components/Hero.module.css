@@ -158,7 +158,8 @@
   height: 4px;
   border-radius: 50%;
   background: var(--color-accent);
-  animation: scrollCueBounce 1.6s ease-in-out infinite;
+  /* A few beats to point the way, then still: an endless loop competes with reading. */
+  animation: scrollCueBounce 1.6s ease-in-out 4;
 }
 @keyframes scrollCueBounce {
   0%,

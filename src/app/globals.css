@@ -1,4 +1,6 @@
 :root {
+  /* Keyboard focus ring; dark bands set it to the light ink (see Contact, Chapters, Aksene, project hero). */
+  --color-focus: var(--color-accent);
   --font-serif: var(--font-newsreader), serif;
   --font-sans: var(--font-archivo), sans-serif;
   --font-mono: var(--font-plex-mono), monospace;
@@ -55,6 +57,21 @@
 html {
   scroll-behavior: smooth;
 }
+/* Content that slides in from the side (.reveal-right) sits past the edge until it is revealed; clip
+   it instead of letting the page scroll sideways. clip, unlike hidden, keeps the sticky nav working. */
+html,
+body {
+  overflow-x: clip;
+}
+/* Even line lengths: headings never end on one stranded word, paragraphs avoid a lone last word. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
 
 body {
   margin: 0;
@@ -89,9 +106,10 @@ body::after {
 }
 .scroll-progress-bar {
   height: 100%;
-  width: calc(var(--scroll-progress, 0) * 1%);
+  transform: scaleX(calc(var(--scroll-progress, 0) / 100));
+  transform-origin: left center;
   background: linear-gradient(90deg, var(--color-accent-glow), var(--color-accent-strong));
-  transition: width 0.12s linear;
+  transition: transform 0.12s linear;
 }
 
 /* ---- custom cursor ---- */
@@ -256,16 +274,17 @@ a:hover {
   content: "";
   position: absolute;
   top: 0;
-  left: -60%;
+  left: 0;
   width: 40%;
   height: 100%;
   background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Moved by transform, not left: the same sweep (-60% to 130% of the button) without re-laying out. */
+  transform: translateX(-150%) skewX(-20deg);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }
 .btn:hover::before {
-  left: 130%;
+  transform: translateX(325%) skewX(-20deg);
 }
 .btn:hover {
   transform: translateY(-2px);
@@ -287,11 +306,12 @@ a:hover {
   color: var(--color-ink);
 }
 .btn-solid-accent {
-  background: var(--color-accent-strong);
+  /* The darker accent: light text on --color-accent-strong measured 4.0:1, under AA's 4.5:1. */
+  background: var(--color-accent);
   color: var(--color-bg);
 }
 .btn-solid-accent:hover {
-  background: var(--color-accent-hover);
+  background: var(--color-accent-label);
   color: var(--color-bg);
 }
 .btn-outline-cream {
@@ -343,7 +363,7 @@ a:hover {
 
 @keyframes heroUp {
   from {
-    opacity: 0;
+    opacity: 0.35;
     transform: translateY(28px);
   }
   to {
@@ -370,8 +390,10 @@ a:hover {
   }
 }
 
+/* Starts partly visible, never at 0: the browser only counts the headline as painted (Largest
+   Contentful Paint) once it shows, so a fade from nothing held the first paint back ~3.5 s on phones. */
 .hero-anim {
-  opacity: 0;
+  opacity: 0.35;
   animation: heroUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -418,4 +440,11 @@ body.anim .reveal-scale.in {
     animation: none !important;
     opacity: 1;
   }
+}
+
+/* Every link and control gets a visible keyboard ring, at 3:1 or better on the band it sits on. */
+:where(a, button, [role="button"], summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
