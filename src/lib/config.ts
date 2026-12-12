@@ -2,7 +2,7 @@
 // "chapter 00 — open to product roles" banner in the hero.
 export const OPEN_TO_WORK = false;
 
-// Set by next.config.ts: "" on the site's root, "/ichsansar-personal-website" on GitHub Pages.
+// Set by next.config.ts: "" when the site sits at a domain root (GitHub Pages user site, Vercel), or a subpath.
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /** A file or page path for a plain <a> or <img>, with the site's subpath in front (next/link adds it itself). */
