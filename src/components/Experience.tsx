@@ -1,3 +1,4 @@
+import { asset } from "@/lib/config";
 import styles from "./Experience.module.css";
 import { experience, type DotStyle } from "@/lib/data";
 
@@ -41,7 +42,7 @@ export default function Experience() {
                   {item.link && (
                     <>
                       {" "}
-                      <a href={item.link.href} className={item.maroon ? styles.linkMaroon : styles.link}>
+                      <a href={asset(item.link.href)} className={item.maroon ? styles.linkMaroon : styles.link}>
                         {item.link.label}
                       </a>
                     </>

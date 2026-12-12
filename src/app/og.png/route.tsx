@@ -1,12 +1,12 @@
+/* eslint-disable @next/next/no-img-element -- ImageResponse draws plain <img>; next/image does not apply here */
 import { ImageResponse } from "next/og";
-import { OG_COLORS as C, OG_SIZE, ogFonts, publicImage } from "@/lib/og";
+import { OG_COLORS as C, OG_SIZE as SIZE, ogFonts, publicImage } from "@/lib/og";
 import { SITE } from "@/lib/config";
 
-export const alt = `${SITE.name}, Product Manager at Artajasa and founder of Hey Dango`;
-export const size = OG_SIZE;
-export const contentType = "image/png";
+// The share image, served as /og.png (a real extension, so static hosts send it as image/png).
+export const dynamic = "force-static";
 
-export default async function Image() {
+export async function GET() {
   const [fonts, photo] = await Promise.all([ogFonts(), publicImage("assets/ichsan.jpg")]);
 
   return new ImageResponse(
@@ -46,7 +46,7 @@ export default async function Image() {
             teammates.
           </div>
           <div style={{ marginTop: "auto", fontSize: 22, color: C.inkSoft }}>
-            ichsansar.vercel.app
+            {SITE.url.replace(/^https?:\/\//, "")}
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 360 }}>
@@ -81,6 +81,6 @@ export default async function Image() {
         </div>
       </div>
     ),
-    { ...size, fonts }
+    { ...SIZE, fonts }
   );
 }

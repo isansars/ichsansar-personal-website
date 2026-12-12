@@ -14,7 +14,8 @@ export const metadata: Metadata = {
     title: `Projects — ${SITE.name}`,
     description:
       "Selected case studies and past projects by Ichsan Sholeh Abdurrahim.",
-    url: "/projects",
+    url: `${SITE.url}/projects/`,
+    images: [{ url: `${SITE.url}/og.png`, width: 1200, height: 630 }],
   },
 };
 
