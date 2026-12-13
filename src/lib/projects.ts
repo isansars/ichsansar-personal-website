@@ -325,6 +325,7 @@ export const projects: Project[] = [
     coverMockup: { src: "/assets/mekari-partner-platform/mockup.webp", width: 580, height: 512 },
     gallery: [
       { src: "/assets/mekari-partner-platform/dashboard.jpg", caption: "Dashboard: codes applied, leads, conversions and commission paid, with leads by status" },
+      { src: "/assets/mekari-partner-platform/lead-registration.jpg", caption: "Lead registration: partners pick the Mekari products and submit a lead under their referral code" },
       { src: "/assets/mekari-partner-platform/programs.jpg", caption: "Programs: one referral program per Mekari product, with leads, wins and conversion rate" },
       { src: "/assets/mekari-partner-platform/program-detail.jpg", caption: "A program: the partner's referral link and code, and every lead from new to won or lost" },
       { src: "/assets/mekari-partner-platform/commission.jpg", caption: "Commission: each lead's subscription, gross and net commission, and payout status" },
@@ -382,15 +383,15 @@ export const projects: Project[] = [
     tags: ["Internal tool", "Payouts", "Commission", "Automation"],
     summary:
       "Known inside Mekari as the Referral Disbursement Backyard: the dashboard that took partner commission payouts from Excel and hand-offs between three teams to one automated flow. It made payouts faster and cut the cost of each disbursement by 80% by paying partners in batches.",
-    coverKind: "dashboard",
-    dashboard: {
-      app: "Referral Disbursement Backyard",
-      url: "Internal tool · Finance and tax",
-      nav: ["Commissions", "Tax check", "Approval", "Disbursement"],
-      stats: ["Commission to pay", "Waiting for tax check", "Approved", "Paid this month"],
-      columns: ["Partner", "Won deal", "Commission", "Status"],
-      statuses: ["Tax check", "Approved", "Paid"],
-    },
+    coverKind: "devices",
+    coverImage: "/assets/mekari-referral-disbursement/need-granted.jpg",
+    coverMockup: { src: "/assets/mekari-referral-disbursement/mockup.webp", width: 580, height: 542 },
+    gallery: [
+      { src: "/assets/mekari-referral-disbursement/tax-review.jpg", caption: "Need tax review: commissions from won referral deals, waiting for the tax team" },
+      { src: "/assets/mekari-referral-disbursement/approve-tax.jpg", caption: "Approve tax: the partner's tax ID, bank details and commission, from gross to net (sample data)" },
+      { src: "/assets/mekari-referral-disbursement/need-granted.jpg", caption: "Need granted: the total commission to pay and the partners waiting, ready to pay in one batch" },
+      { src: "/assets/mekari-referral-disbursement/history.jpg", caption: "Disbursement history: every commission already paid out" },
+    ],
     palette: { primary: "#3A1A9E", secondary: "#8F66FF", tertiary: "#1B1830", quaternary: "#EEE8FF" },
     metrics: [
       { value: "−78.6%", label: "time to pay partners" },
