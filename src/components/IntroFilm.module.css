@@ -105,26 +105,8 @@
 .cue::after {
   content: " ↓";
 }
-.film {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.credit {
-  margin: 0;
-  letter-spacing: 0.06em;
-  text-transform: none;
-}
-.credit a {
-  color: inherit;
-  text-decoration: underline;
-}
 @media (max-width: 760px) {
   .wordmark {
     bottom: 22vh;
-  }
-  .credit {
-    max-width: 22ch;
-    text-align: right;
   }
 }

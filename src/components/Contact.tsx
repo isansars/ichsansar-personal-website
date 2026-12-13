@@ -1,5 +1,6 @@
 "use client";
 
+import { CITY_FILM } from "@/lib/film";
 import styles from "./Contact.module.css";
 import { SITE } from "@/lib/config";
 import { burstConfetti } from "@/lib/confetti";
@@ -47,6 +48,15 @@ export default function Contact() {
         <div className={styles.footer}>
           <span>© 2026 {SITE.name}</span>
           <span>Depok → Bandung → Gwangju → Jakarta</span>
+          {CITY_FILM.ready && (
+            <span>
+              Intro footage:{" "}
+              <a className={styles.credit} href={CITY_FILM.sourceUrl} target="_blank" rel="noreferrer">
+                {CITY_FILM.author}
+              </a>
+              , {CITY_FILM.license}
+            </span>
+          )}
         </div>
       </div>
     </div>
