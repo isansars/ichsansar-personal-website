@@ -452,15 +452,17 @@ export const projects: Project[] = [
     tags: ["Trust & Safety", "Self-serve portal", "Intellectual property", "Compliance"],
     summary:
       "ipp.tokopedia.com, the self-serve portal where brand owners verify their intellectual property and report Tokopedia listings that infringe it, then follow each report until it is resolved.",
-    coverKind: "dashboard",
-    dashboard: {
-      app: "IP Protection Portal",
-      url: "ipp.tokopedia.com",
-      nav: ["Reports", "New report", "My IP rights", "Account"],
-      stats: ["Reports submitted", "In review", "Listings removed", "IP rights verified"],
-      columns: ["Listing", "IP type", "Submitted", "Status"],
-      statuses: ["In review", "Removed", "Need more info"],
-    },
+    coverKind: "devices",
+    coverImage: "/assets/tokopedia-brand-ip-portal/ip-submissions.jpg",
+    coverMockup: { src: "/assets/tokopedia-brand-ip-portal/mockup.webp", width: 580, height: 542 },
+    gallery: [
+      { src: "/assets/tokopedia-brand-ip-portal/login.jpg", caption: "Sign-in: one account per company, so a brand's IP and reports live in one place" },
+      { src: "/assets/tokopedia-brand-ip-portal/add-ip-right.jpg", caption: "Add an IP right: trademark, copyright, design or patent, with its certificate" },
+      { src: "/assets/tokopedia-brand-ip-portal/ip-submissions.jpg", caption: "IP submissions: each right's verification status, with the legal team's note when one is rejected" },
+      { src: "/assets/tokopedia-brand-ip-portal/report-form.jpg", caption: "Report a violation: pick a verified IP, paste many listing links at once, give a reason and evidence" },
+      { src: "/assets/tokopedia-brand-ip-portal/reports.jpg", caption: "Reports: progress per report, and how many listings were taken down or rejected" },
+      { src: "/assets/tokopedia-brand-ip-portal/report-detail.jpg", caption: "Report detail: the status of every reported listing, for official stores and regular merchants" },
+    ],
     palette: { primary: "#007F0C", secondary: "#6DD47E", tertiary: "#0B3D17", quaternary: "#E9F8EC" },
     metrics: [],
     sections: [
@@ -472,9 +474,9 @@ export const projects: Project[] = [
         heading: "What I worked on",
         body: "As the Associate Product Manager in Risk Management, I worked on the portal brand owners use to protect their IP:",
         list: [
-          "An account and verification flow, so a brand proves its IP once (certificate, identity and, for agents, a power of attorney) before it can report.",
-          "Infringement reports that point to specific product listings, with the explanation and evidence the review team needs.",
-          "Status tracking, so a brand can see each report move from review to a decision without chasing the team.",
+          "One-time IP submission: a brand registers each trademark, copyright, design or patent once, with its certificate, and Tokopedia's legal team verifies it before the brand can report.",
+          "Bulk infringement reports: pick a verified IP, paste many listing links at once, and choose a reason, which decides how the merchant is notified and can counterclaim.",
+          "Real-time tracking: each report shows its progress and the outcome for every listing (taken down, in progress or rejected, with the reason).",
         ],
       },
       {
