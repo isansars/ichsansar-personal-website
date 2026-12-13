@@ -444,4 +444,89 @@ export const projects: Project[] = [
     ],
     links: [{ label: "Mekari Partner Platform →", href: "/projects/mekari-partner-platform" }],
   },
+  {
+    slug: "tokopedia-brand-ip-portal",
+    title: "Brand IP Protection Portal",
+    role: "Associate Product Manager, Risk Management (Trust & Safety)",
+    period: "GoTo · Tokopedia · 2022 — 2023",
+    tags: ["Trust & Safety", "Self-serve portal", "Intellectual property", "Compliance"],
+    summary:
+      "ipp.tokopedia.com, the self-serve portal where brand owners verify their intellectual property and report Tokopedia listings that infringe it, then follow each report until it is resolved.",
+    coverKind: "dashboard",
+    dashboard: {
+      app: "IP Protection Portal",
+      url: "ipp.tokopedia.com",
+      nav: ["Reports", "New report", "My IP rights", "Account"],
+      stats: ["Reports submitted", "In review", "Listings removed", "IP rights verified"],
+      columns: ["Listing", "IP type", "Submitted", "Status"],
+      statuses: ["In review", "Removed", "Need more info"],
+    },
+    palette: { primary: "#007F0C", secondary: "#6DD47E", tertiary: "#0B3D17", quaternary: "#E9F8EC" },
+    metrics: [],
+    sections: [
+      {
+        heading: "The problem",
+        body: "Tokopedia has millions of sellers, and brand owners need a dependable way to get listings that copy their trademark, copyright, design or patent taken down. Each report has to be checked against the brand's proof of ownership, and the process has to follow Indonesian IP regulation.",
+      },
+      {
+        heading: "What I worked on",
+        body: "As the Associate Product Manager in Risk Management, I worked on the portal brand owners use to protect their IP:",
+        list: [
+          "An account and verification flow, so a brand proves its IP once (certificate, identity and, for agents, a power of attorney) before it can report.",
+          "Infringement reports that point to specific product listings, with the explanation and evidence the review team needs.",
+          "Status tracking, so a brand can see each report move from review to a decision without chasing the team.",
+        ],
+      },
+      {
+        heading: "How I worked",
+        body: "I analysed data and regulation to keep the product compliant, wrote the PRDs (background, objectives, workflow, data handling and user stories), ran the sprints with engineering, and agreed success metrics with the risk team.",
+      },
+    ],
+    links: [{ label: "Visit ipp.tokopedia.com", href: "https://ipp.tokopedia.com/" }],
+  },
+  {
+    slug: "tokopedia-digital-goods-b2b2c",
+    title: "Digital Goods B2B2C Integrations",
+    role: "Product Management Intern, Digital Goods B2B2C",
+    period: "GoTo · Tokopedia · 2021 — 2022",
+    tags: ["B2B2C", "API integration", "Digital goods", "Partner onboarding"],
+    summary:
+      "Tokopedia sells its digital goods, from phone credit and data to electricity, water and BPJS bills, through partners' own apps over the B2B Digital API. I ran the integration of more than 15 of those partners, from first test to go-live.",
+    coverKind: "dashboard",
+    dashboard: {
+      app: "B2B Digital Partners",
+      url: "Client integration tracker",
+      nav: ["Clients", "Sandbox tests", "Production tests", "Go-live"],
+      stats: ["Clients in integration", "Sandbox passed", "Production passed", "Live"],
+      columns: ["Client", "Product", "Stage", "Status"],
+      statuses: ["Sandbox", "Production test", "Live"],
+    },
+    palette: { primary: "#007F0C", secondary: "#42B549", tertiary: "#0B3D17", quaternary: "#E9F8EC" },
+    metrics: [
+      { value: "15+", label: "client integrations managed" },
+      { value: "−25%", label: "onboarding time" },
+      { value: "+20%", label: "client satisfaction" },
+      { value: "IDR 3.8B", label: "TPV projected from 3 clients in 3 months" },
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        body: "Every partner that wanted to sell Tokopedia's digital goods had to integrate the B2B Digital API: get a token, then run inquiry, checkout and order-status calls for each product category. With many partners integrating at once, each at a different stage, it was easy for a project to stall and hard to see where it stood.",
+      },
+      {
+        heading: "What I did",
+        body: "I owned client integration for the B2B2C team:",
+        list: [
+          "Tracked and updated the status of every integration, so each project stayed on plan.",
+          "Prepared and checked production test cases with each partner, covering the token flow and every category they sold (prepaid and postpaid phone credit, data, PLN, PDAM and BPJS).",
+          "Designed a new onboarding process for partners, which cut onboarding time by 25% and raised client satisfaction by 10%.",
+        ],
+      },
+      {
+        heading: "Results",
+        body: "I ran more than 15 integrations at the same time, and client satisfaction rose by 20%. Three of the clients I onboarded were projected to bring IDR 3.8 billion in TPV in their first three months.",
+      },
+    ],
+    links: [{ label: "Tokopedia Digital Solusi →", href: "https://www.tokopedia.com/partner/" }],
+  },
 ];
