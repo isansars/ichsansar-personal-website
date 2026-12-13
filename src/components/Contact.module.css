@@ -24,7 +24,7 @@
 }
 .wordmarkText {
   display: block;
-  font: 500 clamp(120px, 40vw, 880px) / 0.8 var(--font-serif);
+  font: 500 clamp(64px, 33vw, 880px) / 0.8 var(--font-serif);
   letter-spacing: -0.045em;
   color: var(--color-bg);
   white-space: nowrap;
