@@ -80,17 +80,6 @@ export default function IntroFilm() {
 
         <div className={styles.foot}>
           <span className={styles.cue}>Scroll</span>
-          {CITY_FILM.ready && (
-            <div className={styles.film}>
-              <p className={styles.credit}>
-                Footage:{" "}
-                <a href={CITY_FILM.sourceUrl} target="_blank" rel="noreferrer">
-                  {CITY_FILM.author}
-                </a>
-                , {CITY_FILM.license}
-              </p>
-            </div>
-          )}
         </div>
       </div>
     </section>
