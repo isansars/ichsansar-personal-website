@@ -55,6 +55,11 @@ export default function Home() {
           slugs={["mekari-partner-platform", "mekari-referral-disbursement", "mekari-internal-tools"]}
           start={4}
         />
+        <WorkGroup
+          label="At Tokopedia"
+          slugs={["tokopedia-brand-ip-portal", "tokopedia-digital-goods-b2b2c"]}
+          start={7}
+        />
         <AboutTrack />
         <Experience />
         <Aksene />
