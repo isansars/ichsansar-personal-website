@@ -10,7 +10,7 @@ export type Project = {
   period: string;
   tags: string[];
   summary: string;
-  coverKind: "mywallet" | "devices";
+  coverKind: "mywallet" | "devices" | "dashboard";
   /** Real product screenshot for the cover. A "mywallet" cover falls back to a CSS-drawn phone when omitted. */
   coverImage?: string;
   /** The phone screenshot that overlaps the desktop one in a "devices" cover. */
@@ -19,7 +19,11 @@ export type Project = {
   coverPhoneStatusBg?: string;
   /** The rendered device mockup the cover shows (scripts/render-mockups.mjs); width and height in CSS pixels. */
   coverMockup?: { src: string; width: number; height: number };
+  /** For work with no public screenshots: a drawn web-app screen (DashboardMockup) with these labels. */
+  dashboard?: { app: string; url: string; nav: string[]; stats: string[]; columns: string[]; statuses: string[] };
   video?: { src: string; poster: string; caption: string };
+  /** A walkthrough hosted on YouTube, shown as an embedded player (privacy-enhanced youtube-nocookie). */
+  youtube?: { id: string; title: string; caption: string };
   gallery?: ProjectShot[];
   palette: { primary: string; secondary: string; tertiary: string; quaternary: string };
   metrics: ProjectMetric[];
@@ -307,5 +311,136 @@ export const projects: Project[] = [
         download: "Ichsan Sholeh Abdurrahim - MyWallet Thesis.pdf",
       },
     ],
+  },
+  {
+    slug: "mekari-partner-platform",
+    title: "Mekari Partner Platform",
+    role: "Product Manager, Leads Management",
+    period: "Mekari · 2023 — 2024",
+    tags: ["B2B SaaS", "Partner platform", "Referral program", "Lead management"],
+    summary:
+      "A self-serve portal where Mekari's partners register leads for Mekari products, follow each one from new to won, and see the commission it earns. I built it from scratch for referral partners, corporate resellers and system integrators.",
+    coverKind: "devices",
+    coverImage: "/assets/mekari-partner-platform/dashboard.jpg",
+    coverMockup: { src: "/assets/mekari-partner-platform/mockup.webp", width: 580, height: 512 },
+    gallery: [
+      { src: "/assets/mekari-partner-platform/dashboard.jpg", caption: "Dashboard: codes applied, leads, conversions and commission paid, with leads by status" },
+      { src: "/assets/mekari-partner-platform/programs.jpg", caption: "Programs: one referral program per Mekari product, with leads, wins and conversion rate" },
+      { src: "/assets/mekari-partner-platform/program-detail.jpg", caption: "A program: the partner's referral link and code, and every lead from new to won or lost" },
+      { src: "/assets/mekari-partner-platform/commission.jpg", caption: "Commission: each lead's subscription, gross and net commission, and payout status" },
+    ],
+    youtube: {
+      id: "CeogUIrbftE",
+      title: "Tutorial - Mekari Partner Platform",
+      caption: "Mekari's own walkthrough of the Mekari Partner Platform.",
+    },
+    palette: { primary: "#651FFF", secondary: "#B79CFF", tertiary: "#1B1830", quaternary: "#EEE8FF" },
+    metrics: [
+      { value: "+25%", label: "partner satisfaction" },
+      { value: "3", label: "partnership models on one platform" },
+      { value: "4.32/5", label: "team satisfaction score" },
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        body: "Mekari grows partly through partners: content creators and consultants who refer customers, resellers who sell Mekari products, and system integrators who build on them. Each model needed a way to bring in leads, see what happened to them, and get paid, without going through the partnership team for every question.",
+      },
+      {
+        heading: "What I built",
+        body: "As Product Manager for Leads Management I took the platform from nothing to a working product for all three partnership models. A partner signs up, gets a referral code and can follow every lead from first registration to a won deal.",
+        list: [
+          "Dashboard: codes applied, leads, conversions and commission paid, with leads split into New, In process and Won",
+          "Lead registration for Mekari products, tied to the partner's referral code",
+          "Program overview with the details of each partner program",
+          "Commission menu that shows each payout and marks it Paid once it reaches the partner's account",
+          "Profile with a request flow for changing partner data",
+        ],
+      },
+      {
+        heading: "How I worked",
+        body: "I worked with the partnership team on the whole lead-generation process and kept partner and lead data in sync across Mekari's systems. I kept executives and the development team aligned on the product strategy, which the team rated 4.32 out of 5.",
+      },
+      {
+        heading: "Results",
+        body: "Partner satisfaction rose 25%. The same work cut the time to pay partners by 78.6% and the cost of paying them by 80%; see the Referral Disbursement Dashboard.",
+      },
+    ],
+    links: [
+      {
+        label: "Mekari Partner help center ↗",
+        href: "https://help-center.mekari.com/hc/en-us/categories/25688098860185-Mekari-Partner",
+      },
+      { label: "Watch the tutorial on YouTube ↗", href: "https://www.youtube.com/watch?v=CeogUIrbftE" },
+      { label: "Referral Disbursement Dashboard →", href: "/projects/mekari-referral-disbursement" },
+    ],
+  },
+  {
+    slug: "mekari-referral-disbursement",
+    title: "Referral Disbursement Dashboard",
+    role: "Product Manager, Leads Management",
+    period: "Mekari · 2023 — 2024",
+    tags: ["Internal tool", "Payouts", "Commission", "Automation"],
+    summary:
+      "Known inside Mekari as the Referral Disbursement Backyard: the dashboard that took partner commission payouts from Excel and hand-offs between three teams to one automated flow. It made payouts faster and cut the cost of each disbursement by 80% by paying partners in batches.",
+    coverKind: "dashboard",
+    dashboard: {
+      app: "Referral Disbursement Backyard",
+      url: "Internal tool · Finance and tax",
+      nav: ["Commissions", "Tax check", "Approval", "Disbursement"],
+      stats: ["Commission to pay", "Waiting for tax check", "Approved", "Paid this month"],
+      columns: ["Partner", "Won deal", "Commission", "Status"],
+      statuses: ["Tax check", "Approved", "Paid"],
+    },
+    palette: { primary: "#3A1A9E", secondary: "#8F66FF", tertiary: "#1B1830", quaternary: "#EEE8FF" },
+    metrics: [
+      { value: "−78.6%", label: "time to pay partners" },
+      { value: "−80%", label: "disbursement admin cost" },
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        body: "Every referred lead that closed meant a commission to pay, and all of it was manual. Finance AR entered each deal and worked out the commission, the tax team checked the tax data, and once it was approved Finance AP checked it again and paid the partner by hand. Everything was tracked in Excel. Partners couldn't see where their commission stood, so to follow up on what they had earned they had to contact the partnership team first.",
+      },
+      {
+        heading: "What I built",
+        body: "A dashboard that runs the whole commission flow, from calculation through the tax check and approval to payout, so nothing is passed around in spreadsheets. Each step shows up for the partner in the Mekari Partner Platform, so they can follow their own commission without asking anyone. Payouts go out in batches instead of one transfer per partner.",
+      },
+      {
+        heading: "Results",
+        body: "Commission now reaches partners within a much shorter SLA, with the time to pay down 78.6%. Batching the transfers cut the disbursement admin fees by 80%. Partners follow their commission themselves, so the partnership team no longer fields those follow-ups.",
+      },
+    ],
+    links: [{ label: "Mekari Partner Platform →", href: "/projects/mekari-partner-platform" }],
+  },
+  {
+    slug: "mekari-internal-tools",
+    title: "Internal Tools Dashboard",
+    role: "Product Manager, Leads Management",
+    period: "Mekari · 2023 — 2024",
+    tags: ["Internal tool", "Partnership ops", "Partner data"],
+    summary:
+      "Known inside Mekari as the Partnership Backyard: the internal tool the partnership team uses to manage the data behind the Mekari Partner Platform.",
+    coverKind: "dashboard",
+    dashboard: {
+      app: "Partnership Backyard",
+      url: "Internal tool · Partnership team",
+      nav: ["Partners", "Leads", "Programs", "Referral codes"],
+      stats: ["Active partners", "Open leads", "Leads won", "Programs"],
+      columns: ["Partner", "Program", "Leads", "Status"],
+      statuses: ["Active", "In review", "Active"],
+    },
+    palette: { primary: "#1B1830", secondary: "#651FFF", tertiary: "#B79CFF", quaternary: "#EEE8FF" },
+    metrics: [],
+    sections: [
+      {
+        heading: "The problem",
+        body: "Once partners could sign up, register leads and follow their commission in the Mekari Partner Platform, the partnership team needed somewhere to manage all of that data from Mekari's side.",
+      },
+      {
+        heading: "What I built",
+        body: "An internal back office where the partnership team manages Mekari Partners and their data: who the partners are, which programs they're in, and the leads they bring in. What the team sets here is what partners see in the Mekari Partner Platform.",
+      },
+    ],
+    links: [{ label: "Mekari Partner Platform →", href: "/projects/mekari-partner-platform" }],
   },
 ];

@@ -86,18 +86,20 @@ export default async function ProjectDetailPage({
           <div className={styles.body}>
             <p className={styles.summary}>{project.summary}</p>
 
-            <div className={`stagger ${styles.metricsGrid}`}>
-              {project.metrics.map((m, i) => (
-                <div
-                  key={m.label}
-                  className={`reveal-scale ${styles.metric}`}
-                  style={{ "--stagger-index": i } as React.CSSProperties}
-                >
-                  <div className={styles.metricValue}>{m.value}</div>
-                  <div className={styles.metricLabel}>{m.label}</div>
-                </div>
-              ))}
-            </div>
+            {project.metrics.length > 0 && (
+              <div className={`stagger ${styles.metricsGrid}`}>
+                {project.metrics.map((m, i) => (
+                  <div
+                    key={m.label}
+                    className={`reveal-scale ${styles.metric}`}
+                    style={{ "--stagger-index": i } as React.CSSProperties}
+                  >
+                    <div className={styles.metricValue}>{m.value}</div>
+                    <div className={styles.metricLabel}>{m.label}</div>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {project.video && (
               <figure className={`reveal ${styles.video}`}>
@@ -109,6 +111,20 @@ export default async function ProjectDetailPage({
                   preload="none"
                 />
                 <figcaption>{project.video.caption}</figcaption>
+              </figure>
+            )}
+
+            {project.youtube && (
+              <figure className={`reveal ${styles.video}`}>
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${project.youtube.id}?rel=0`}
+                  title={project.youtube.title}
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+                <figcaption>{project.youtube.caption}</figcaption>
               </figure>
             )}
 

@@ -50,6 +50,11 @@ export default function Home() {
         <WorkGroup id="projects" label="Selected work" slugs={["dango-board", "dango-studio"]} />
         <Chapters />
         <WorkGroup label="More work" slugs={["finny", "mywallet"]} start={2} />
+        <WorkGroup
+          label="At Mekari"
+          slugs={["mekari-partner-platform", "mekari-referral-disbursement", "mekari-internal-tools"]}
+          start={4}
+        />
         <AboutTrack />
         <Experience />
         <Aksene />

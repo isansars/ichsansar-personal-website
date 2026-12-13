@@ -1,6 +1,7 @@
 import { asset } from "@/lib/config";
 import Image from "next/image";
 import type { Project } from "@/lib/projects";
+import DashboardMockup from "./DashboardMockup";
 import MyWalletMockup from "./MyWalletMockup";
 import styles from "./ProjectCover.module.css";
 
@@ -13,6 +14,7 @@ export default function ProjectCover({
   compact?: boolean;
   priority?: boolean;
 }) {
+  if (project.dashboard) return <DashboardMockup project={project} compact={compact} />;
   const mockup = project.coverMockup;
   if (mockup) {
     // A still render of the device mockup (scripts/render-mockups.mjs), so it stays sharp on every screen.

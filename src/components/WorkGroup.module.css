@@ -70,6 +70,11 @@
   width: 200px;
   max-width: 46%;
 }
+/* The drawn dashboard is a wide screen, so it takes the tile's width like a mockup image */
+.cover > [data-dashboard] {
+  width: 100%;
+  max-width: none;
+}
 
 .shot {
   aspect-ratio: 8 / 5;
