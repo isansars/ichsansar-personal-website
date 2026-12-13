@@ -320,15 +320,15 @@ export const projects: Project[] = [
     tags: ["B2B SaaS", "Partner platform", "Referral program", "Lead management"],
     summary:
       "A self-serve portal where Mekari's partners register leads for Mekari products, follow each one from new to won, and see the commission it earns. I built it from scratch for referral partners, corporate resellers and system integrators.",
-    coverKind: "dashboard",
-    dashboard: {
-      app: "Mekari Partner",
-      url: "Mekari Partner Platform · Dashboard",
-      nav: ["Dashboard", "Overview", "Leads", "Commission", "Profile"],
-      stats: ["Total code applied", "Total leads", "Total conversion", "Total commission paid"],
-      columns: ["Lead", "Product", "Registered", "Status"],
-      statuses: ["New", "In process", "Won"],
-    },
+    coverKind: "devices",
+    coverImage: "/assets/mekari-partner-platform/dashboard.jpg",
+    coverMockup: { src: "/assets/mekari-partner-platform/mockup.webp", width: 580, height: 512 },
+    gallery: [
+      { src: "/assets/mekari-partner-platform/dashboard.jpg", caption: "Dashboard: codes applied, leads, conversions and commission paid, with leads by status" },
+      { src: "/assets/mekari-partner-platform/programs.jpg", caption: "Programs: one referral program per Mekari product, with leads, wins and conversion rate" },
+      { src: "/assets/mekari-partner-platform/program-detail.jpg", caption: "A program: the partner's referral link and code, and every lead from new to won or lost" },
+      { src: "/assets/mekari-partner-platform/commission.jpg", caption: "Commission: each lead's subscription, gross and net commission, and payout status" },
+    ],
     youtube: {
       id: "CeogUIrbftE",
       title: "Tutorial - Mekari Partner Platform",
