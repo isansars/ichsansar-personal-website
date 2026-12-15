@@ -531,4 +531,48 @@ export const projects: Project[] = [
     ],
     links: [{ label: "Tokopedia Digital Solusi →", href: "https://www.tokopedia.com/partner/" }],
   },
+  {
+    slug: "mamikos-singgahsini",
+    title: "Singgahsini Owner Supply",
+    role: "Product Manager & Supply Lead",
+    period: "Mamikos · 2024 — 2025",
+    tags: ["Supply growth", "Owner experience", "Property management", "Marketplace"],
+    summary:
+      "Singgahsini is Mamikos's managed-kos service: owners hand over their property, and Mamikos runs marketing, bookings, rent collection and day-to-day operations. I led the supply side, bringing more exclusive kos into the programme and giving owners a live view of how their property was doing.",
+    coverKind: "dashboard",
+    dashboard: {
+      app: "Singgahsini Owner",
+      url: "Owner dashboard",
+      nav: ["Overview", "Surveys", "Bookings", "Check-in / out"],
+      stats: ["Rooms managed", "Occupancy", "Surveys this week", "Check-ins this month"],
+      columns: ["Tenant", "Room", "Stage", "Status"],
+      statuses: ["Survey", "Booked", "Checked in"],
+    },
+    palette: { primary: "#0E7A3D", secondary: "#1BAA56", tertiary: "#0A3B21", quaternary: "#E8F6EE" },
+    metrics: [
+      { value: "+15%", label: "owner engagement in the first quarter of Owner Canvassing" },
+      { value: "+10%", label: "owner satisfaction after the real-time owner dashboard" },
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        body: "Singgahsini grows only as fast as it signs good properties, and it keeps them only while owners trust the service. Owners had little visibility once they handed their kos over: they couldn't see who had come to view a room, who had booked, or who was moving in or out without asking the team. That made new owners hesitant to join and existing ones more likely to churn.",
+      },
+      {
+        heading: "What I worked on",
+        body: "As Product Manager and Supply Lead, I worked on both getting owners in and keeping them:",
+        list: [
+          "Owner Canvassing, a structured programme for finding and signing exclusive kos owners, which lifted owner engagement by 15% in its first quarter.",
+          "A real-time owner dashboard showing surveys, bookings and check-ins and check-outs, so owners could follow their property without contacting the team. Owner satisfaction rose by 10%.",
+          "Supply growth for exclusive kos, aimed at more new leads and lower room churn.",
+        ],
+      },
+      {
+        heading: "Context",
+        body: "By April 2025 Singgahsini managed more than 20,000 rooms across Greater Jakarta, Bandung, Surabaya, Yogyakarta, Semarang and Solo, with 40 to 50 new properties joining each month (Warta Ekonomi).",
+      },
+    ],
+    links: [{ label: "About Singgahsini →", href: "https://mamikos.com/info/alasan-kos-anda-perlu-bergabung-dengan-singgahsini/" }],
+  },
 ];
+

@@ -60,6 +60,7 @@ export default function Home() {
           slugs={["tokopedia-brand-ip-portal", "tokopedia-digital-goods-b2b2c"]}
           start={7}
         />
+        <WorkGroup label="At Mamikos" slugs={["mamikos-singgahsini"]} start={9} />
         <AboutTrack />
         <Experience />
         <Aksene />
